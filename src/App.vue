@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import AppSidebar from '@/components/layout/AppSidebar.vue'
 import SiteHeader from '@/components/layout/SiteHeader.vue'
 import TweakPanel from '@/components/layout/TweakPanel.vue'
+import { ConfirmProvider } from '@/components/custom-ui/confirm-dialog'
 import ComponentPage from '@/pages/ComponentPage.vue'
 import ComponentsIndex from '@/pages/ComponentsIndex.vue'
 import Dashboard from '@/pages/Dashboard.vue'
@@ -33,5 +34,6 @@ const navTop = computed(() => (!tweaks.navFullHeight && tweaks.headerFixed ? HEA
       <Dashboard v-else />
     </main>
     <TweakPanel />
+    <ConfirmProvider />
   </div>
 </template>

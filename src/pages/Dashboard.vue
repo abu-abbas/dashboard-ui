@@ -1,19 +1,53 @@
 <script setup lang="ts">
-import { CalendarDays, Container, Droplet, Thermometer, Users } from 'lucide-vue-next'
-import AdmissionsChart from '@/components/dashboard/AdmissionsChart.vue'
+import { ref } from 'vue'
+import { CalendarDays, CircleCheck, Container, Droplet, Loader, Thermometer, Users } from 'lucide-vue-next'
+import Badge from '@/components/ui/Badge.vue'
+import SegmentedTabs from '@/components/ui/SegmentedTabs.vue'
+import { AdmissionsChart } from '@/components/custom-ui/admissions-chart'
 import AreaChart from '@/components/dashboard/AreaChart.vue'
-import BedOccupancyCard from '@/components/dashboard/BedOccupancyCard.vue'
-import ContainerList from '@/components/dashboard/ContainerList.vue'
-import DataTable from '@/components/dashboard/DataTable.vue'
-import EcgAnalysis from '@/components/dashboard/EcgAnalysis.vue'
-import FlatcarInfo from '@/components/dashboard/FlatcarInfo.vue'
-import LiveVitals from '@/components/dashboard/LiveVitals.vue'
-import MonthlyPerformance from '@/components/dashboard/MonthlyPerformance.vue'
-import MetricTile from '@/components/dashboard/MetricTile.vue'
-import PerformanceOverview from '@/components/dashboard/PerformanceOverview.vue'
-import RouteMap from '@/components/dashboard/RouteMap.vue'
+import { BedOccupancyCard } from '@/components/custom-ui/bed-occupancy-card'
+import { ContainerList } from '@/components/custom-ui/container-list'
+import { DataTable, type DataTableField } from '@/components/custom-ui/data-table'
+import { EcgAnalysis } from '@/components/custom-ui/ecg-analysis'
+import { FlatcarInfo } from '@/components/custom-ui/flatcar-info'
+import { LiveVitals } from '@/components/custom-ui/live-vitals'
+import { MonthlyPerformance } from '@/components/custom-ui/monthly-performance'
+import { MetricTile } from '@/components/custom-ui/metric-tile'
+import { PerformanceOverview } from '@/components/custom-ui/performance-overview'
+import { RouteMap } from '@/components/custom-ui/route-map'
 import SectionCards from '@/components/dashboard/SectionCards.vue'
-import StatSparkCard from '@/components/dashboard/StatSparkCard.vue'
+import { StatSparkCard } from '@/components/custom-ui/stat-spark-card'
+
+interface Row extends Record<string, unknown> { id: number; header: string; type: string; status: 'Done' | 'In Process'; target: number; limit: number; reviewer: string }
+const rows: Row[] = [
+  { id: 1, header: 'Cover page', type: 'Cover page', status: 'In Process', target: 18, limit: 5, reviewer: 'Eddie Lake' },
+  { id: 2, header: 'Table of contents', type: 'Table of contents', status: 'Done', target: 29, limit: 24, reviewer: 'Eddie Lake' },
+  { id: 3, header: 'Executive summary', type: 'Narrative', status: 'Done', target: 10, limit: 13, reviewer: 'Eddie Lake' },
+  { id: 4, header: 'Technical approach', type: 'Narrative', status: 'Done', target: 27, limit: 23, reviewer: 'Jamik Tashpulatov' },
+  { id: 5, header: 'Design', type: 'Narrative', status: 'In Process', target: 2, limit: 16, reviewer: 'Jamik Tashpulatov' },
+  { id: 6, header: 'Capabilities', type: 'Narrative', status: 'In Process', target: 20, limit: 8, reviewer: 'Jamik Tashpulatov' },
+  { id: 7, header: 'Integration with existing systems', type: 'Narrative', status: 'In Process', target: 19, limit: 21, reviewer: 'Jamik Tashpulatov' },
+  { id: 8, header: 'Innovation and Advantages', type: 'Narrative', status: 'Done', target: 25, limit: 26, reviewer: 'Assign reviewer' },
+  { id: 9, header: "Overview of EMR's Innovative Solutions", type: 'Technical content', status: 'Done', target: 7, limit: 23, reviewer: 'Assign reviewer' },
+  { id: 10, header: 'Advanced Algorithms and Machine Learning', type: 'Narrative', status: 'Done', target: 30, limit: 28, reviewer: 'Assign reviewer' },
+]
+const fields: DataTableField<Row>[] = [
+  { key: 'header', label: 'Header', width: '260' },
+  { key: 'type', label: 'Section type' },
+  { key: 'status', label: 'Status' },
+  { key: 'target', label: 'Target', align: 'right' },
+  { key: 'limit', label: 'Limit', align: 'right' },
+  { key: 'reviewer', label: 'Reviewer' },
+]
+type Tab = 'outline' | 'past' | 'people' | 'docs'
+const tab = ref<Tab>('outline')
+const tabs: { value: Tab; label: string }[] = [
+  { value: 'outline', label: 'Outline' },
+  { value: 'past', label: 'Past Performance' },
+  { value: 'people', label: 'Key Personnel' },
+  { value: 'docs', label: 'Focus Documents' },
+]
+const selected = ref<(string | number)[]>([])
 </script>
 
 <template>
@@ -46,6 +80,13 @@ import StatSparkCard from '@/components/dashboard/StatSparkCard.vue'
       </div>
     </div>
     <AreaChart />
-    <DataTable />
+    <DataTable v-model="selected" :items="rows" :fields="fields" row-key="id" selectable>
+      <template #toolbar><SegmentedTabs v-model="tab" :options="tabs" /></template>
+      <template #cell(header)="{ value }"><span class="font-semibold">{{ value }}</span></template>
+      <template #cell(type)="{ value }"><Badge variant="outline" class="text-muted-foreground">{{ value }}</Badge></template>
+      <template #cell(status)="{ row }">
+        <Badge variant="outline" class="text-muted-foreground"><CircleCheck v-if="row.status === 'Done'" class="text-success" /><Loader v-else />{{ row.status }}</Badge>
+      </template>
+    </DataTable>
   </div>
 </template>

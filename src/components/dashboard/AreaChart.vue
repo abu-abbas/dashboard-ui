@@ -49,6 +49,7 @@ const ticks = computed(() => {
 
 function onMove(e: MouseEvent): void {
   const r = (e.currentTarget as HTMLElement).getBoundingClientRect()
+  if (r.width === 0) return
   const ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width))
   hover.value = Math.round(ratio * (data.value.length - 1))
 }
