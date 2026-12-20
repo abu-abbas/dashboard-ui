@@ -25,11 +25,12 @@ const vitals = [
         <path :d="path" fill="none" stroke="url(#vitals-fade)" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
       </svg>
     </div>
-    <div class="grid grid-cols-2 gap-3 px-6 lg:grid-cols-4">
+    <div class="@container px-6"><div class="grid grid-cols-2 gap-3 @2xl:grid-cols-4">
       <div v-for="v in vitals" :key="v.label" class="rounded-[var(--radius-lg)] bg-muted/70 p-4">
         <p class="text-sm text-muted-foreground">{{ v.label }}</p>
         <p class="mt-3 flex items-baseline gap-1.5"><span class="text-2xl tracking-[-0.02em] tabular-nums">{{ v.value }}</span><span class="text-xs text-muted-foreground">{{ v.unit }}</span></p>
       </div>
+    </div>
     </div>
   </Card>
 </template>

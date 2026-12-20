@@ -61,11 +61,12 @@ const grid = 'color-mix(in srgb, var(--primary) 9%, transparent)'
         <span class="pointer-events-none absolute bottom-[8%] rounded-[var(--radius-pill)] bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground" :style="{ left: `${Math.min(scan * 100 + 1, 82)}%` }">AI scanning…</span>
       </div>
     </div>
-    <div class="grid grid-cols-2 gap-3 px-6 md:grid-cols-3 xl:grid-cols-5">
+    <div class="@container px-6"><div class="grid grid-cols-2 gap-3 @xl:grid-cols-3 @4xl:grid-cols-5">
       <div v-for="m in metrics" :key="m.label" class="rounded-[var(--radius-lg)] bg-muted/70 p-4">
         <div class="flex items-start justify-between gap-2"><p class="text-sm text-muted-foreground">{{ m.label }}</p><span class="flex items-center gap-1.5 text-xs text-muted-foreground"><i class="size-2 rounded-full" :class="m.tone" />{{ m.status }}</span></div>
         <p class="mt-3 flex items-baseline gap-1.5"><span class="text-2xl tracking-[-0.02em] tabular-nums">{{ m.value }}</span><span class="text-xs text-muted-foreground">{{ m.unit }}</span></p>
       </div>
+    </div>
     </div>
   </Card>
 </template>

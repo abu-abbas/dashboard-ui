@@ -3,6 +3,8 @@ import type { Component } from 'vue'
 /** Metadata every `src/demos/*.demo.vue` exports from its plain <script> block. */
 export interface DemoMeta {
   title: string
+  /** Section on the Components page; defaults to 'UI'. */
+  group?: 'UI' | 'Widgets'
   description: string
   /** Design-system tokens this component uses. */
   tokens?: string[]
@@ -10,6 +12,7 @@ export interface DemoMeta {
 
 export interface ComponentEntry extends DemoMeta {
   slug: string
+  group: 'UI' | 'Widgets'
   demo: Component
   source: string
 }
@@ -24,5 +27,6 @@ export const registry: ComponentEntry[] = Object.entries(modules)
     demo: mod.default,
     source: sources[file] ?? '',
     ...mod.meta,
+    group: mod.meta.group ?? 'UI',
   }))
-  .sort((a, b) => a.title.localeCompare(b.title))
+  .sort((a, b) => a.group.localeCompare(b.group) || a.title.localeCompare(b.title))
