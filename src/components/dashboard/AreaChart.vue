@@ -21,8 +21,8 @@ const all: Point[] = Array.from({ length: 90 }, (_, i) => {
   const date = new Date(Date.UTC(2026, 3, 2 + i))
   return {
     date,
-    desktop: Math.round(240 + 110 * Math.sin(i / 7) + 70 * Math.sin(i / 2.3) + i * 1.8),
-    mobile: Math.round(160 + 80 * Math.cos(i / 6) + 50 * Math.sin(i / 3.1) + i * 1.1),
+    desktop: Math.round(260 + 90 * Math.sin(i / 9) + 40 * Math.sin(i / 4.2 + 1) + i * 1.6),
+    mobile: Math.round(170 + 60 * Math.cos(i / 8) + 25 * Math.sin(i / 5 + 2) + i * 1),
   }
 })
 const data = computed(() => all.slice(-Number(range.value)))
