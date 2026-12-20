@@ -13,7 +13,8 @@ import { registry } from '@/registry'
 interface NavItem {
   title: string
   icon: Component
-  children?: string[]
+  /** Plain strings are links; `{ heading }` renders a small group label. */
+  children?: (string | { heading: string })[]
   to?: string
 }
 
@@ -23,7 +24,11 @@ const main: NavItem[] = [
   { title: 'Analytics', icon: BarChart3, children: ['Overview', 'Reports', 'Realtime'] },
   { title: 'Projects', icon: Folder, children: ['Active', 'Archived', 'Templates'] },
   { title: 'Team', icon: Users, children: ['Members', 'Roles', 'Invites'] },
-  { title: 'Components', icon: Blocks, children: registry.map((c) => c.title) },
+  {
+    title: 'Components',
+    icon: Blocks,
+    children: (['UI', 'Widgets'] as const).flatMap((g) => [{ heading: g }, ...registry.filter((c) => c.group === g).map((c) => c.title)]),
+  },
 ]
 const slugOf = (title: string): string => registry.find((c) => c.title === title)?.slug ?? ''
 const documents: NavItem[] = [
@@ -97,8 +102,9 @@ function select(n: NavItem): void {
               </template>
             </button>
             <ul v-if="n.children && open[n.title] && !collapsed" class="ml-5 mt-0.5 space-y-0.5 border-l border-sidebar-border pl-3">
-              <li v-for="c in n.children" :key="c">
-                <button type="button" class="flex h-8 w-full items-center rounded-[var(--radius-sm)] px-3 text-left text-[13px] font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground" :class="isChild(n.title, c) && 'bg-sidebar-accent text-sidebar-accent-foreground font-semibold'" @click="pickChild(n.title, c)">{{ c }}</button>
+              <li v-for="c in n.children" :key="typeof c === 'string' ? c : c.heading">
+                <p v-if="typeof c !== 'string'" class="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">{{ c.heading }}</p>
+                <button v-else type="button" class="flex h-8 w-full items-center rounded-[var(--radius-sm)] px-3 text-left text-[13px] font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground" :class="isChild(n.title, c) && 'bg-sidebar-accent text-sidebar-accent-foreground font-semibold'" @click="pickChild(n.title, c)">{{ c }}</button>
               </li>
             </ul>
           </li>
