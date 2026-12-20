@@ -22,7 +22,9 @@ import CardTitle from '@/components/ui/CardTitle.vue'
     <CardHeader>
       <CardDescription>Total Revenue</CardDescription>
       <CardTitle class="text-[2rem] font-medium leading-none tracking-[-0.03em]">$1,250.00</CardTitle>
-      <CardAction><Badge variant="success"><TrendingUp />+12.5%</Badge></CardAction>
+      <CardAction
+        ><Badge variant="success"><TrendingUp />+12.5%</Badge></CardAction
+      >
     </CardHeader>
     <CardFooter class="flex-col items-start gap-1 text-sm">
       <span class="font-semibold">Trending up this month</span>

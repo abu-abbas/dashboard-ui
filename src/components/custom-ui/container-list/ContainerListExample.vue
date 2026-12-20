@@ -3,7 +3,7 @@ export const meta = {
   title: 'Container cards',
   group: 'Widgets',
   description: 'Container id, type, status pill and a flatcar illustration.',
-  tokens: ['muted','card','radius-xl'],
+  tokens: ['muted', 'card', 'radius-xl'],
 }
 </script>
 

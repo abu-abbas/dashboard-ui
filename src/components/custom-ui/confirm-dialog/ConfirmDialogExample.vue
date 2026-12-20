@@ -2,7 +2,8 @@
 export const meta = {
   title: 'Confirm dialog',
   group: 'UI',
-  description: 'Pengganti SweetAlert. Pasang `<ConfirmProvider />` sekali di App, lalu `await confirm({ title })` di mana saja. Atau pakai `<ConfirmDialog v-model:open>` langsung.',
+  description:
+    'Pengganti SweetAlert. Pasang `<ConfirmProvider />` sekali di App, lalu `await confirm({ title })` di mana saja. Atau pakai `<ConfirmDialog v-model:open>` langsung.',
   tokens: ['destructive', 'accent', 'card', 'radius-xl'],
 }
 </script>

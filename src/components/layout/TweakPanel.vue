@@ -8,16 +8,51 @@ import TweakPreview from './TweakPreview.vue'
 import { panelOpen, resetTweaks, tweaks, type FontSize, type Shape, type Skin } from '@/composables/useTweaks'
 
 type BoolKey = 'headerFixed' | 'navFullHeight' | 'navFixed' | 'navCollapsed' | 'navMinified' | 'navDark' | 'colorblind' | 'highContrast'
-interface Group { title: string; items: { key: BoolKey; label: string }[] }
+interface Group {
+  title: string
+  items: { key: BoolKey; label: string }[]
+}
 
 const groups: Group[] = [
-  { title: 'Primary settings', items: [{ key: 'headerFixed', label: 'Header position fixed' }, { key: 'navFullHeight', label: 'Navigation full height' }] },
-  { title: 'Addon settings', items: [{ key: 'navFixed', label: 'Navigation position fixed' }, { key: 'navCollapsed', label: 'Navigation collapsed' }] },
-  { title: 'Misc settings', items: [{ key: 'navMinified', label: 'Navigation minified' }, { key: 'navDark', label: 'Dark navigation' }] },
-  { title: 'Aria settings', items: [{ key: 'colorblind', label: 'Colorblind mode' }, { key: 'highContrast', label: 'High contrast mode' }] },
+  {
+    title: 'Primary settings',
+    items: [
+      { key: 'headerFixed', label: 'Header position fixed' },
+      { key: 'navFullHeight', label: 'Navigation full height' },
+    ],
+  },
+  {
+    title: 'Addon settings',
+    items: [
+      { key: 'navFixed', label: 'Navigation position fixed' },
+      { key: 'navCollapsed', label: 'Navigation collapsed' },
+    ],
+  },
+  {
+    title: 'Misc settings',
+    items: [
+      { key: 'navMinified', label: 'Navigation minified' },
+      { key: 'navDark', label: 'Dark navigation' },
+    ],
+  },
+  {
+    title: 'Aria settings',
+    items: [
+      { key: 'colorblind', label: 'Colorblind mode' },
+      { key: 'highContrast', label: 'High contrast mode' },
+    ],
+  },
 ]
 
-interface Theme { id: string; label: string; skin: Skin; dark: boolean; bg: string; fg: string; accent: string }
+interface Theme {
+  id: string
+  label: string
+  skin: Skin
+  dark: boolean
+  bg: string
+  fg: string
+  accent: string
+}
 const themes: Theme[] = [
   { id: 'ms-light', label: 'Warm', skin: 'warm', dark: false, bg: '#f4f2ef', fg: '#ffffff', accent: '#d23f19' },
   { id: 'ms-dark', label: 'Warm Dark', skin: 'warm', dark: true, bg: '#121110', fg: '#1c1a18', accent: '#ff7048' },
@@ -30,8 +65,15 @@ function pick(t: Theme): void {
   tweaks.dark = t.dark
 }
 
-const shapes: { value: Shape; label: string }[] = [{ value: 'square', label: 'Soft square' }, { value: 'pill', label: 'Pill' }]
-const sizes: { value: FontSize; label: string }[] = [{ value: 'sm', label: 'Small' }, { value: 'md', label: 'Default' }, { value: 'lg', label: 'Large' }]
+const shapes: { value: Shape; label: string }[] = [
+  { value: 'square', label: 'Soft square' },
+  { value: 'pill', label: 'Pill' },
+]
+const sizes: { value: FontSize; label: string }[] = [
+  { value: 'sm', label: 'Small' },
+  { value: 'md', label: 'Default' },
+  { value: 'lg', label: 'Large' },
+]
 </script>
 
 <template>
@@ -46,7 +88,7 @@ const sizes: { value: FontSize; label: string }[] = [{ value: 'sm', label: 'Smal
         <h3 class="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">{{ g.title }}</h3>
         <label v-for="i in g.items" :key="i.key" class="flex cursor-pointer items-center gap-3 text-sm font-medium">
           <Checkbox v-model="tweaks[i.key]" :label="i.label" />
-         <span>{{ i.label }}</span>
+          <span>{{ i.label }}</span>
         </label>
       </section>
 
@@ -63,7 +105,15 @@ const sizes: { value: FontSize; label: string }[] = [{ value: 'sm', label: 'Smal
       <section class="space-y-3">
         <h3 class="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">Themes</h3>
         <div class="grid grid-cols-2 gap-3">
-          <button v-for="t in themes" :key="t.id" type="button" class="group rounded-[var(--radius-lg)] p-1.5 text-left transition-shadow" :class="isActive(t) ? 'inset-ring-2 inset-ring-primary' : 'inset-ring-1 inset-ring-border hover:shadow-[var(--shadow-sm)]'" :aria-pressed="isActive(t)" @click="pick(t)">
+          <button
+            v-for="t in themes"
+            :key="t.id"
+            type="button"
+            class="group rounded-[var(--radius-lg)] p-1.5 text-left transition-shadow"
+            :class="isActive(t) ? 'inset-ring-2 inset-ring-primary' : 'inset-ring-1 inset-ring-border hover:shadow-[var(--shadow-sm)]'"
+            :aria-pressed="isActive(t)"
+            @click="pick(t)"
+          >
             <span class="relative block h-14 overflow-hidden rounded-[var(--radius-md)]" :style="{ background: t.bg }">
               <span class="absolute left-2 top-2 h-3 w-8 rounded-[4px]" :style="{ background: t.accent }" />
               <span class="absolute bottom-2 left-2 right-2 top-7 rounded-[6px]" :style="{ background: t.fg }" />

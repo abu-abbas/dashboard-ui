@@ -18,7 +18,15 @@ import { RouteMap } from '@/components/custom-ui/route-map'
 import SectionCards from '@/components/dashboard/SectionCards.vue'
 import { StatSparkCard } from '@/components/custom-ui/stat-spark-card'
 
-interface Row extends Record<string, unknown> { id: number; header: string; type: string; status: 'Done' | 'In Process'; target: number; limit: number; reviewer: string }
+interface Row extends Record<string, unknown> {
+  id: number
+  header: string
+  type: string
+  status: 'Done' | 'In Process'
+  target: number
+  limit: number
+  reviewer: string
+}
 const rows: Row[] = [
   { id: 1, header: 'Cover page', type: 'Cover page', status: 'In Process', target: 18, limit: 5, reviewer: 'Eddie Lake' },
   { id: 2, header: 'Table of contents', type: 'Table of contents', status: 'Done', target: 29, limit: 24, reviewer: 'Eddie Lake' },
@@ -55,7 +63,14 @@ const selected = ref<(string | number)[]>([])
     <SectionCards />
     <div class="grid gap-5 lg:grid-cols-3">
       <div class="space-y-5">
-        <StatSparkCard id="patients" label="Total patients" value="1,248" note="vs 1,197 last month" :icon="Users" :points="[30, 36, 34, 26, 28, 38, 36, 44, 52, 58]" />
+        <StatSparkCard
+          id="patients"
+          label="Total patients"
+          value="1,248"
+          note="vs 1,197 last month"
+          :icon="Users"
+          :points="[30, 36, 34, 26, 28, 38, 36, 44, 52, 58]"
+        />
         <BedOccupancyCard />
       </div>
       <LiveVitals class="lg:col-span-2" />
@@ -82,10 +97,16 @@ const selected = ref<(string | number)[]>([])
     <AreaChart />
     <DataTable v-model="selected" :items="rows" :fields="fields" row-key="id" selectable>
       <template #toolbar><SegmentedTabs v-model="tab" :options="tabs" /></template>
-      <template #cell(header)="{ value }"><span class="font-semibold">{{ value }}</span></template>
-      <template #cell(type)="{ value }"><Badge variant="outline" class="text-muted-foreground">{{ value }}</Badge></template>
+      <template #cell(header)="{ value }"
+        ><span class="font-semibold">{{ value }}</span></template
+      >
+      <template #cell(type)="{ value }"
+        ><Badge variant="outline" class="text-muted-foreground">{{ value }}</Badge></template
+      >
       <template #cell(status)="{ row }">
-        <Badge variant="outline" class="text-muted-foreground"><CircleCheck v-if="row.status === 'Done'" class="text-success" /><Loader v-else />{{ row.status }}</Badge>
+        <Badge variant="outline" class="text-muted-foreground"
+          ><CircleCheck v-if="row.status === 'Done'" class="text-success" /><Loader v-else />{{ row.status }}</Badge
+        >
       </template>
     </DataTable>
   </div>

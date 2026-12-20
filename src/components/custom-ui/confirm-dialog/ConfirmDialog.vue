@@ -28,7 +28,10 @@ const ok = (): void => {
 <template>
   <Modal :open="open" :title="title" size="sm" hide-close :close-on-overlay="false" @update:open="(v) => !v && cancel()">
     <div class="flex gap-3">
-      <span class="grid size-10 shrink-0 place-items-center rounded-full" :class="tone === 'destructive' ? 'bg-destructive/10 text-destructive' : 'bg-accent text-accent-foreground'">
+      <span
+        class="grid size-10 shrink-0 place-items-center rounded-full"
+        :class="tone === 'destructive' ? 'bg-destructive/10 text-destructive' : 'bg-accent text-accent-foreground'"
+      >
         <AlertTriangle v-if="tone === 'destructive'" class="size-5" /><CircleHelp v-else class="size-5" />
       </span>
       <p class="text-muted-foreground">{{ description }}<slot /></p>

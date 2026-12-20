@@ -29,7 +29,12 @@ const buttonVariants = cva(
 
 type Variant = 'default' | 'secondary' | 'outline' | 'ghost' | 'destructive' | 'link'
 type Size = 'default' | 'sm' | 'lg' | 'icon' | 'icon-sm'
-const props = withDefaults(defineProps<{ variant?: Variant; size?: Size; class?: string; type?: 'button' | 'submit' | 'reset' }>(), { variant: 'default', size: 'default', class: undefined, type: 'button' })
+const props = withDefaults(defineProps<{ variant?: Variant; size?: Size; class?: string; type?: 'button' | 'submit' | 'reset' }>(), {
+  variant: 'default',
+  size: 'default',
+  class: undefined,
+  type: 'button',
+})
 const classes = computed(() => cn(buttonVariants({ variant: props.variant, size: props.size }), props.class))
 </script>
 

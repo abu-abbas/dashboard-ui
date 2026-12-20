@@ -81,13 +81,27 @@ function toggleAll(on: boolean): void {
   <Card class="gap-4">
     <div v-if="$slots.toolbar" class="flex flex-wrap items-center justify-between gap-3 px-6"><slot name="toolbar" /></div>
     <div class="data-table px-6">
-      <ElTable :data="rows" :row-key="rowKey" :empty-text="emptyText" :row-class-name="({ row }) => (selected.includes(keyOf(row as T)) ? 'is-selected' : '')" @sort-change="onSortChange">
+      <ElTable
+        :data="rows"
+        :row-key="rowKey"
+        :empty-text="emptyText"
+        :row-class-name="({ row }) => (selected.includes(keyOf(row as T)) ? 'is-selected' : '')"
+        @sort-change="onSortChange"
+      >
         <ElTableColumn v-if="selectable" width="48">
           <template #header><Checkbox :model-value="allOn" :indeterminate="someOn && !allOn" label="Pilih semua" @update:model-value="toggleAll" /></template>
-          <template #default="{ row }"><Checkbox v-if="row" :model-value="selected.includes(keyOf(row as T))" :label="`Pilih baris ${keyOf(row as T)}`" @update:model-value="toggleRow(row as T, $event)" /></template>
+          <template #default="{ row }"
+            ><Checkbox
+              v-if="row"
+              :model-value="selected.includes(keyOf(row as T))"
+              :label="`Pilih baris ${keyOf(row as T)}`"
+              @update:model-value="toggleRow(row as T, $event)"
+          /></template>
         </ElTableColumn>
         <DataTableColumn v-for="f in visibleFields" :key="f.key" :field="f" :slots="slotMap" />
-        <template #empty><slot name="empty">{{ emptyText }}</slot></template>
+        <template #empty
+          ><slot name="empty">{{ emptyText }}</slot></template
+        >
       </ElTable>
     </div>
     <div class="flex flex-wrap items-center justify-between gap-3 px-6 text-sm">
@@ -102,9 +116,15 @@ function toggleAll(on: boolean): void {
         <span class="font-medium">Halaman {{ page + 1 }} dari {{ count }}</span>
         <div class="flex gap-1.5">
           <Button variant="outline" size="icon-sm" aria-label="Halaman pertama" :disabled="page === 0" @click="page = 0"><ChevronsLeft /></Button>
-          <Button variant="outline" size="icon-sm" aria-label="Halaman sebelumnya" :disabled="page === 0" @click="page = clampPage(page - 1, count)"><ChevronLeft /></Button>
-          <Button variant="outline" size="icon-sm" aria-label="Halaman berikutnya" :disabled="page >= count - 1" @click="page = clampPage(page + 1, count)"><ChevronRight /></Button>
-          <Button variant="outline" size="icon-sm" aria-label="Halaman terakhir" :disabled="page >= count - 1" @click="page = count - 1"><ChevronsRight /></Button>
+          <Button variant="outline" size="icon-sm" aria-label="Halaman sebelumnya" :disabled="page === 0" @click="page = clampPage(page - 1, count)"
+            ><ChevronLeft
+          /></Button>
+          <Button variant="outline" size="icon-sm" aria-label="Halaman berikutnya" :disabled="page >= count - 1" @click="page = clampPage(page + 1, count)"
+            ><ChevronRight
+          /></Button>
+          <Button variant="outline" size="icon-sm" aria-label="Halaman terakhir" :disabled="page >= count - 1" @click="page = count - 1"
+            ><ChevronsRight
+          /></Button>
         </div>
       </div>
     </div>
@@ -135,15 +155,39 @@ function toggleAll(on: boolean): void {
   --el-font-size-base: 14px;
   font-family: inherit;
 }
-.data-table .el-table { font-family: inherit; }
-.data-table .el-table::before { display: none; }
-.data-table .el-table th.el-table__cell { font-weight: 600; font-size: 12px; user-select: none; }
-.data-table .el-table th.el-table__cell > .cell { padding-inline: 0 12px; }
-.data-table .el-table td.el-table__cell > .cell { padding-inline: 0 12px; }
-.data-table .el-table tr.is-selected > td.el-table__cell { background: var(--el-table-current-row-bg-color); }
-.data-table .el-table .caret-wrapper .sort-caret.ascending { border-bottom-color: var(--muted-foreground); }
-.data-table .el-table .caret-wrapper .sort-caret.descending { border-top-color: var(--muted-foreground); }
-.data-table .el-table .ascending .sort-caret.ascending { border-bottom-color: var(--primary); }
-.data-table .el-table .descending .sort-caret.descending { border-top-color: var(--primary); }
-.data-table .el-table__empty-text { color: var(--muted-foreground); }
+.data-table .el-table {
+  font-family: inherit;
+}
+.data-table .el-table::before {
+  display: none;
+}
+.data-table .el-table th.el-table__cell {
+  font-weight: 600;
+  font-size: 12px;
+  user-select: none;
+}
+.data-table .el-table th.el-table__cell > .cell {
+  padding-inline: 0 12px;
+}
+.data-table .el-table td.el-table__cell > .cell {
+  padding-inline: 0 12px;
+}
+.data-table .el-table tr.is-selected > td.el-table__cell {
+  background: var(--el-table-current-row-bg-color);
+}
+.data-table .el-table .caret-wrapper .sort-caret.ascending {
+  border-bottom-color: var(--muted-foreground);
+}
+.data-table .el-table .caret-wrapper .sort-caret.descending {
+  border-top-color: var(--muted-foreground);
+}
+.data-table .el-table .ascending .sort-caret.ascending {
+  border-bottom-color: var(--primary);
+}
+.data-table .el-table .descending .sort-caret.descending {
+  border-top-color: var(--primary);
+}
+.data-table .el-table__empty-text {
+  color: var(--muted-foreground);
+}
 </style>

@@ -22,7 +22,10 @@ const rows = [
     <h3 class="px-3 pb-1 text-base font-semibold">Today's Appointments</h3>
     <div v-for="r in rows" :key="r.name" class="flex items-center gap-3 rounded-[var(--radius-md)] p-3 hover:bg-muted">
       <span class="grid size-9 place-items-center rounded-full bg-accent text-xs font-semibold text-accent-foreground">{{ r.initials }}</span>
-      <div class="flex-1"><p class="text-sm font-semibold">{{ r.name }}</p><p class="text-xs text-muted-foreground">{{ r.note }}</p></div>
+      <div class="flex-1">
+        <p class="text-sm font-semibold">{{ r.name }}</p>
+        <p class="text-xs text-muted-foreground">{{ r.note }}</p>
+      </div>
       <span class="text-xs font-medium text-muted-foreground">{{ r.time }}</span>
       <Badge :variant="r.done ? 'success' : 'warning'">{{ r.done ? 'Done' : 'Waiting' }}</Badge>
     </div>

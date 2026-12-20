@@ -18,10 +18,19 @@ const tone = (i: number): string => `color-mix(in oklab, var(--chart-1) ${Math.r
     </div>
     <div class="px-6">
       <p class="text-sm text-muted-foreground">Bed occupancy</p>
-      <p class="mt-2 flex items-baseline gap-2"><span class="text-[2.75rem] leading-none tracking-[-0.03em] tabular-nums">{{ pct }}%</span><span class="text-xs text-muted-foreground">{{ used }} / {{ total }} beds</span></p>
+      <p class="mt-2 flex items-baseline gap-2">
+        <span class="text-[2.75rem] leading-none tracking-[-0.03em] tabular-nums">{{ pct }}%</span
+        ><span class="text-xs text-muted-foreground">{{ used }} / {{ total }} beds</span>
+      </p>
     </div>
     <div class="flex gap-1 px-6" role="img" :aria-label="`${pct}% of beds occupied`">
-      <i v-for="i in segments" :key="i" class="h-5 flex-1 rounded-full" :class="i > filled && 'bg-muted'" :style="i <= filled ? { background: tone(i - 1) } : undefined" />
+      <i
+        v-for="i in segments"
+        :key="i"
+        class="h-5 flex-1 rounded-full"
+        :class="i > filled && 'bg-muted'"
+        :style="i <= filled ? { background: tone(i - 1) } : undefined"
+      />
     </div>
   </Card>
 </template>

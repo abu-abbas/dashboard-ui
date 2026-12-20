@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches-ignore: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npx vue-tsc --noEmit
+      - run: npm test
+      - run: npm run build
+
+  # Semua check lolos -> buka PR ke main (jika belum ada). Perlu: Settings > Actions > Allow GitHub Actions to create pull requests.
+  open-pr:
+    if: github.event_name == 'push'
+    needs: checks
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Buka PR jika belum ada
+        run: |
+          existing=$(gh pr list --head "$GITHUB_REF_NAME" --base main --state open --json number --jq length)
+          if [ "$existing" = "0" ]; then
+            gh pr create --base main --head "$GITHUB_REF_NAME" \
+              --title "$(git log -1 --format=%s 2>/dev/null || echo "$GITHUB_REF_NAME")" \
+              --body "Semua check (lint, prettier, typecheck, test, build) lolos."
+          fi

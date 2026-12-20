@@ -3,7 +3,7 @@ export const meta = {
   title: 'Metric tile',
   group: 'Widgets',
   description: 'Icon chip, outlined arrow chip, label and value.',
-  tokens: ['muted','radius-md','radius-xl'],
+  tokens: ['muted', 'radius-md', 'radius-xl'],
 }
 </script>
 

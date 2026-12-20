@@ -3,7 +3,7 @@ export const meta = {
   title: 'Monthly performance',
   group: 'Widgets',
   description: 'Hatched bars with a two-tone active month. Tabs switch the metric.',
-  tokens: ['chart-3','brand','foreground','muted'],
+  tokens: ['chart-3', 'brand', 'foreground', 'muted'],
 }
 </script>
 

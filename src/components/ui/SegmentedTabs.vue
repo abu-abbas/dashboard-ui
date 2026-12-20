@@ -13,8 +13,12 @@ defineEmits<{ 'update:modelValue': [value: T] }>()
       type="button"
       role="tab"
       :aria-selected="modelValue === o.value"
-      class="h-8 rounded-[calc(var(--radius-button)-4px)] px-3.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground "
-      :class="solid ? 'aria-selected:bg-panel aria-selected:text-panel-foreground' : 'aria-selected:bg-card aria-selected:text-foreground aria-selected:shadow-[var(--shadow-sm)]'"
+      class="h-8 rounded-[calc(var(--radius-button)-4px)] px-3.5 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground"
+      :class="
+        solid
+          ? 'aria-selected:bg-panel aria-selected:text-panel-foreground'
+          : 'aria-selected:bg-card aria-selected:text-foreground aria-selected:shadow-[var(--shadow-sm)]'
+      "
       @click="$emit('update:modelValue', o.value)"
     >
       {{ o.label }}

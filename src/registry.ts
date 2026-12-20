@@ -22,7 +22,11 @@ type ExampleModule = { default: Component; meta: ExampleMeta }
 // Auto-discover: tambah `<Nama>Example.vue` di folder custom-ui/<nama>/ (atau ui/examples/) dan komponen
 // langsung muncul di sidebar dan halaman Components.
 const modules = import.meta.glob<ExampleModule>(['/src/components/custom-ui/**/*Example.vue', '/src/components/ui/examples/*Example.vue'], { eager: true })
-const sources = import.meta.glob<string>(['/src/components/custom-ui/**/*Example.vue', '/src/components/ui/examples/*Example.vue'], { eager: true, query: '?raw', import: 'default' })
+const sources = import.meta.glob<string>(['/src/components/custom-ui/**/*Example.vue', '/src/components/ui/examples/*Example.vue'], {
+  eager: true,
+  query: '?raw',
+  import: 'default',
+})
 
 const kebab = (s: string): string => s.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()
 
@@ -41,4 +45,3 @@ export const registry: ComponentEntry[] = Object.entries(modules)
     source: sources[file] ?? '',
   }))
   .sort((a, b) => a.group.localeCompare(b.group) || a.title.localeCompare(b.title))
-

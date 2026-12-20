@@ -8,7 +8,14 @@ import CardFooter from '@/components/ui/CardFooter.vue'
 import CardHeader from '@/components/ui/CardHeader.vue'
 import CardTitle from '@/components/ui/CardTitle.vue'
 
-interface Stat { label: string; value: string; delta: string; up: boolean; headline: string; note: string }
+interface Stat {
+  label: string
+  value: string
+  delta: string
+  up: boolean
+  headline: string
+  note: string
+}
 const stats: Stat[] = [
   { label: 'Total Revenue', value: '$1,250.00', delta: '+12.5%', up: true, headline: 'Trending up this month', note: 'Visitors for the last 6 months' },
   { label: 'New Customers', value: '1,234', delta: '-20%', up: false, headline: 'Down 20% this period', note: 'Acquisition needs attention' },

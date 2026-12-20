@@ -1,8 +1,9 @@
 name: Deploy preview ke GitHub Pages
 
+# Selalu berjalan dari main (setelah PR di-merge).
 on:
   push:
-    branches: [main, claude/trusting-dirac-afzqz0]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -16,14 +17,19 @@ concurrency:
 
 jobs:
   build:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
       - run: npx vue-tsc --noEmit
       - run: npm test
       - run: npm run build

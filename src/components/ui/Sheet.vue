@@ -37,7 +37,12 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
       >
         <header class="flex h-14 shrink-0 items-center justify-between border-b px-5">
           <h2 class="text-base font-semibold tracking-tight">{{ title }}</h2>
-          <button type="button" aria-label="Close" class="grid size-8 place-items-center rounded-[var(--radius-sm)] text-muted-foreground hover:bg-accent hover:text-accent-foreground" @click="emit('update:open', false)">
+          <button
+            type="button"
+            aria-label="Close"
+            class="grid size-8 place-items-center rounded-[var(--radius-sm)] text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+            @click="emit('update:open', false)"
+          >
             <X class="size-4" />
           </button>
         </header>

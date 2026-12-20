@@ -3,7 +3,7 @@ export const meta = {
   title: 'ECG analysis',
   group: 'Widgets',
   description: 'Move the mouse over the trace to move the AI scan line.',
-  tokens: ['chart-1','accent','panel','success','warning'],
+  tokens: ['chart-1', 'accent', 'panel', 'success', 'warning'],
 }
 </script>
 

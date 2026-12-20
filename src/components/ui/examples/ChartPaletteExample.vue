@@ -24,7 +24,10 @@ const series = [
       <code class="text-[11px] text-muted-foreground">{{ s.name }}</code>
     </div>
     <div class="flex flex-col items-center gap-2">
-      <div class="h-28 w-12 rounded-[var(--radius-lg)] bg-muted" style="background-image: repeating-linear-gradient(45deg, transparent 0 3px, var(--card) 3px 6px)" />
+      <div
+        class="h-28 w-12 rounded-[var(--radius-lg)] bg-muted"
+        style="background-image: repeating-linear-gradient(45deg, transparent 0 3px, var(--card) 3px 6px)"
+      />
       <span class="text-xs font-semibold">Idle</span>
       <code class="text-[11px] text-muted-foreground">muted</code>
     </div>

@@ -9,7 +9,10 @@ const W = 160
 const H = 64
 const max = computed(() => Math.max(...props.points))
 const min = computed(() => Math.min(...props.points))
-const xy = (v: number, i: number): [number, number] => [(i / (props.points.length - 1)) * W, H - 6 - ((v - min.value) / (max.value - min.value || 1)) * (H - 14)]
+const xy = (v: number, i: number): [number, number] => [
+  (i / (props.points.length - 1)) * W,
+  H - 6 - ((v - min.value) / (max.value - min.value || 1)) * (H - 14),
+]
 const line = computed(() => {
   const p = props.points.map(xy)
   let d = `M ${p[0]![0]} ${p[0]![1]}`
@@ -35,7 +38,12 @@ const end = computed(() => xy(props.points[props.points.length - 1]!, props.poin
         <p class="mt-2 text-xs text-muted-foreground">{{ note }}</p>
       </div>
       <svg :viewBox="`0 0 ${W} ${H}`" class="h-16 w-40 shrink-0 overflow-visible" aria-hidden="true">
-        <defs><linearGradient :id="`spark-${id}`" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--chart-1)" stop-opacity="0.22" /><stop offset="1" stop-color="var(--chart-1)" stop-opacity="0" /></linearGradient></defs>
+        <defs>
+          <linearGradient :id="`spark-${id}`" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="var(--chart-1)" stop-opacity="0.22" />
+            <stop offset="1" stop-color="var(--chart-1)" stop-opacity="0" />
+          </linearGradient>
+        </defs>
         <path :d="`${line} L ${W} ${H} L 0 ${H} Z`" :fill="`url(#spark-${id})`" />
         <path :d="line" fill="none" stroke="var(--chart-1)" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke" />
         <circle :cx="end[0]" :cy="end[1]" r="4" fill="var(--chart-1)" />

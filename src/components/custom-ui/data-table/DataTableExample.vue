@@ -42,10 +42,16 @@ const selected = ref<(string | number)[]>([])
 
 <template>
   <DataTable v-model="selected" class="w-full" :items="items" :fields="fields" row-key="id" selectable :page-size="5">
-    <template #cell(header)="{ value }"><span class="font-semibold">{{ value }}</span></template>
-    <template #cell(type)="{ value }"><Badge variant="outline" class="text-muted-foreground">{{ value }}</Badge></template>
+    <template #cell(header)="{ value }"
+      ><span class="font-semibold">{{ value }}</span></template
+    >
+    <template #cell(type)="{ value }"
+      ><Badge variant="outline" class="text-muted-foreground">{{ value }}</Badge></template
+    >
     <template #cell(status)="{ row }">
-      <Badge variant="outline" class="text-muted-foreground"><CircleCheck v-if="row.status === 'Done'" class="text-success" /><Loader v-else />{{ row.status }}</Badge>
+      <Badge variant="outline" class="text-muted-foreground"
+        ><CircleCheck v-if="row.status === 'Done'" class="text-success" /><Loader v-else />{{ row.status }}</Badge
+      >
     </template>
   </DataTable>
 </template>

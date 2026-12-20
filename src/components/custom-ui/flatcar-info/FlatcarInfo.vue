@@ -17,7 +17,9 @@ const rows = [
     <div class="flex items-center gap-3">
       <span class="grid size-12 place-items-center rounded-[var(--radius-md)] bg-muted"><Network class="size-5" /></span>
       <h3 class="flex-1 text-lg font-semibold tracking-tight">Flatcar Information</h3>
-      <button type="button" aria-label="More" class="grid size-10 place-items-center rounded-[var(--radius-md)] bg-muted"><MoreVertical class="size-4" /></button>
+      <button type="button" aria-label="More" class="grid size-10 place-items-center rounded-[var(--radius-md)] bg-muted">
+        <MoreVertical class="size-4" />
+      </button>
     </div>
     <div>
       <p class="text-sm text-muted-foreground">Flatcar ID</p>

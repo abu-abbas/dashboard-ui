@@ -3,7 +3,7 @@ export const meta = {
   title: 'Flatcar information',
   group: 'Widgets',
   description: 'Key and value rows with icons under an illustration.',
-  tokens: ['muted','radius-lg','font-mono'],
+  tokens: ['muted', 'radius-lg', 'font-mono'],
 }
 </script>
 

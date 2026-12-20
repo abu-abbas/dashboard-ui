@@ -13,7 +13,10 @@ const prev = computed(() => registry[index.value - 1])
 const next = computed(() => registry[index.value + 1])
 const expanded = ref(false)
 const copied = ref(false)
-watch(() => props.slug, () => (expanded.value = false))
+watch(
+  () => props.slug,
+  () => (expanded.value = false),
+)
 
 async function copy(): Promise<void> {
   if (!entry.value) return
@@ -31,8 +34,12 @@ async function copy(): Promise<void> {
         <p class="mt-1 text-muted-foreground">{{ entry.description }}</p>
       </div>
       <div class="flex gap-1.5">
-        <Button variant="outline" size="icon-sm" aria-label="Previous component" :disabled="!prev" @click="prev && navigate(`/components/${prev.slug}`)"><ChevronLeft /></Button>
-        <Button variant="outline" size="icon-sm" aria-label="Next component" :disabled="!next" @click="next && navigate(`/components/${next.slug}`)"><ChevronRight /></Button>
+        <Button variant="outline" size="icon-sm" aria-label="Previous component" :disabled="!prev" @click="prev && navigate(`/components/${prev.slug}`)"
+          ><ChevronLeft
+        /></Button>
+        <Button variant="outline" size="icon-sm" aria-label="Next component" :disabled="!next" @click="next && navigate(`/components/${next.slug}`)"
+          ><ChevronRight
+        /></Button>
       </div>
     </header>
 
@@ -43,7 +50,10 @@ async function copy(): Promise<void> {
           <span class="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">{{ entry.slug }}.demo.vue</span>
           <Button variant="ghost" size="icon-sm" aria-label="Copy code" @click="copy"><Check v-if="copied" /><Copy v-else /></Button>
         </div>
-        <pre class="overflow-x-auto px-5 pb-5 font-mono text-[12px] leading-6" :class="!expanded && 'max-h-28 overflow-hidden'"><code>{{ entry.source }}</code></pre>
+        <pre
+          class="overflow-x-auto px-5 pb-5 font-mono text-[12px] leading-6"
+          :class="!expanded && 'max-h-28 overflow-hidden'"
+        ><code>{{ entry.source }}</code></pre>
         <div v-if="!expanded" class="absolute inset-x-0 bottom-0 flex h-24 items-end justify-center bg-gradient-to-t from-card to-transparent pb-4">
           <Button variant="outline" size="sm" @click="expanded = true">View Code</Button>
         </div>
@@ -53,7 +63,9 @@ async function copy(): Promise<void> {
 
     <section v-if="entry.tokens?.length" class="space-y-3">
       <h2 class="text-xl font-semibold tracking-tight">Design tokens</h2>
-      <div class="flex flex-wrap gap-2"><Badge v-for="t in entry.tokens" :key="t" variant="secondary" class="font-mono">--{{ t }}</Badge></div>
+      <div class="flex flex-wrap gap-2">
+        <Badge v-for="t in entry.tokens" :key="t" variant="secondary" class="font-mono">--{{ t }}</Badge>
+      </div>
     </section>
   </div>
   <div v-else class="p-8 text-muted-foreground">Component not found.</div>

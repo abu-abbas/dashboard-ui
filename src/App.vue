@@ -23,7 +23,10 @@ const navTop = computed(() => (!tweaks.navFullHeight && tweaks.headerFixed ? HEA
 <template>
   <div class="grid min-h-svh bg-background text-foreground transition-[grid-template-columns] duration-200" :style="grid">
     <aside class="border-r border-sidebar-border bg-sidebar" style="grid-area: nav">
-      <div :class="tweaks.navFixed ? 'sticky overflow-hidden' : 'h-full'" :style="tweaks.navFixed ? { top: navTop, height: `calc(100svh - ${navTop})` } : undefined">
+      <div
+        :class="tweaks.navFixed ? 'sticky overflow-hidden' : 'h-full'"
+        :style="tweaks.navFixed ? { top: navTop, height: `calc(100svh - ${navTop})` } : undefined"
+      >
         <AppSidebar />
       </div>
     </aside>

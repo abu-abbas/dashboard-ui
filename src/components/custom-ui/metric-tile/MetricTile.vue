@@ -10,7 +10,13 @@ defineProps<{ label: string; value: string; icon: Component }>()
   <Card class="gap-5 p-5">
     <div class="flex items-center justify-between">
       <span class="grid size-12 place-items-center rounded-[var(--radius-md)] bg-muted"><component :is="icon" class="size-5" /></span>
-      <button type="button" :aria-label="`Open ${label}`" class="grid size-12 place-items-center rounded-[var(--radius-md)] inset-ring-1 inset-ring-border transition-colors hover:bg-accent"><ArrowUpRight class="size-5" /></button>
+      <button
+        type="button"
+        :aria-label="`Open ${label}`"
+        class="grid size-12 place-items-center rounded-[var(--radius-md)] inset-ring-1 inset-ring-border transition-colors hover:bg-accent"
+      >
+        <ArrowUpRight class="size-5" />
+      </button>
     </div>
     <div>
       <p class="text-base">{{ label }}</p>

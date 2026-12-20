@@ -3,7 +3,7 @@ export const meta = {
   title: 'Live vitals',
   group: 'Widgets',
   description: 'Heart-rate trace that fades at both ends, plus four vital tiles.',
-  tokens: ['chart-1','muted','radius-lg'],
+  tokens: ['chart-1', 'muted', 'radius-lg'],
 }
 </script>
 

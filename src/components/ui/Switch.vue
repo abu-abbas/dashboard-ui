@@ -13,6 +13,9 @@ defineEmits<{ 'update:modelValue': [value: boolean] }>()
     :data-on="modelValue"
     @click="$emit('update:modelValue', !modelValue)"
   >
-    <span class="pointer-events-none block size-[18px] translate-x-[3px] rounded-full bg-card shadow-[var(--shadow-sm)] transition-transform" :class="modelValue && 'translate-x-[23px]'" />
+    <span
+      class="pointer-events-none block size-[18px] translate-x-[3px] rounded-full bg-card shadow-[var(--shadow-sm)] transition-transform"
+      :class="modelValue && 'translate-x-[23px]'"
+    />
   </button>
 </template>

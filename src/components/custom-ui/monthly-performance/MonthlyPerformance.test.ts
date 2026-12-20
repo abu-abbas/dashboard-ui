@@ -11,7 +11,10 @@ describe('MonthlyPerformance', () => {
 
   it('mengganti data saat tab Revenue dipilih', async () => {
     const wrapper = mount(MonthlyPerformance)
-    await wrapper.findAll('[role="tab"]').find((t) => t.text() === 'Revenue')!.trigger('click')
+    await wrapper
+      .findAll('[role="tab"]')
+      .find((t) => t.text() === 'Revenue')!
+      .trigger('click')
     expect(wrapper.text()).toContain('$482k')
   })
 
