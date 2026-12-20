@@ -356,6 +356,23 @@
   * {
     border-color: var(--border);
   }
+  /* Tailwind v4 mereset cursor tombol ke default; kembalikan pointer untuk semua elemen interaktif. */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  [role='checkbox'],
+  [role='switch'],
+  [role='tab'],
+  summary,
+  select,
+  label:has(input[type='checkbox']),
+  label:has(input[type='radio']),
+  .el-table th.is-sortable {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
   body {
     background: var(--background);
     color: var(--foreground);
