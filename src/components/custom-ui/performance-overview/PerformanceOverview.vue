@@ -5,7 +5,7 @@ import Card from '@/components/ui/Card.vue'
 const bars = [
   { label: 'Stability', value: 80, bg: 'var(--chart-4)', fg: 'var(--foreground)' },
   { label: 'Agility', value: 75, bg: 'color-mix(in srgb, var(--info) 32%, var(--card))', fg: 'var(--foreground)' },
-  { label: 'Durability', value: 85, bg: 'var(--brand)', fg: 'var(--primary-foreground)' },
+  { label: 'Durability', value: 85, bg: 'var(--brand)', fg: 'var(--panel)' },
   { label: 'Speed', value: 70, bg: 'var(--chart-5)', fg: 'var(--foreground)' },
 ]
 </script>

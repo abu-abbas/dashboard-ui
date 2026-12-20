@@ -14,7 +14,7 @@ const tone = (i: number): string => `color-mix(in oklab, var(--chart-1) ${Math.r
   <Card class="gap-4">
     <div class="flex items-center justify-between px-6">
       <span class="grid size-10 place-items-center rounded-full bg-muted text-muted-foreground"><BedDouble class="size-4" /></span>
-      <Badge variant="accent"><i class="size-1.5 rounded-full bg-primary" />High</Badge>
+      <Badge variant="accent"><i class="size-1.5 rounded-full bg-brand" />High</Badge>
     </div>
     <div class="px-6">
       <p class="text-sm text-muted-foreground">Bed occupancy</p>

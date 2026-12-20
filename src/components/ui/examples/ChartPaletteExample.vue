@@ -1,7 +1,7 @@
 <script lang="ts">
 export const meta = {
   title: 'Chart palette',
-  description: 'Series order: orange hero, ink highlight, peach, lilac, sage. Idle bars are hatched.',
+  description: 'Series order: orange hero, ink highlight, peach, grey, light grey. Idle bars are hatched.',
   tokens: ['chart-1', 'chart-2', 'chart-3', 'chart-4', 'chart-5', 'muted'],
 }
 </script>
@@ -11,8 +11,8 @@ const series = [
   { name: 'chart-1', value: 'Hero', h: 120 },
   { name: 'chart-2', value: 'Highlight', h: 96 },
   { name: 'chart-3', value: 'Soft', h: 72 },
-  { name: 'chart-4', value: 'Lilac', h: 56 },
-  { name: 'chart-5', value: 'Sage', h: 40 },
+  { name: 'chart-4', value: 'Grey', h: 56 },
+  { name: 'chart-5', value: 'Light grey', h: 40 },
 ]
 </script>
 

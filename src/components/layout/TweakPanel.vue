@@ -54,10 +54,10 @@ interface Theme {
   accent: string
 }
 const themes: Theme[] = [
-  { id: 'ms-light', label: 'Warm', skin: 'warm', dark: false, bg: '#f4f2ef', fg: '#ffffff', accent: '#d23f19' },
-  { id: 'ms-dark', label: 'Warm Dark', skin: 'warm', dark: true, bg: '#121110', fg: '#1c1a18', accent: '#ff7048' },
-  { id: 'fx-light', label: 'Cool', skin: 'cool', dark: false, bg: '#e9e8e8', fg: '#f7f7f6', accent: '#cc3b1a' },
-  { id: 'fx-dark', label: 'Cool Dark', skin: 'cool', dark: true, bg: '#0f0f0f', fg: '#1a1a1a', accent: '#ff6a3d' },
+  { id: 'ms-light', label: 'Medisense', skin: 'warm', dark: false, bg: '#f4f4f4', fg: '#ffffff', accent: '#f36b3d' },
+  { id: 'ms-dark', label: 'Medisense Dark', skin: 'warm', dark: true, bg: '#0e0e0e', fg: '#191919', accent: '#ff7a4d' },
+  { id: 'fx-light', label: 'FleetX', skin: 'cool', dark: false, bg: '#eeeeee', fg: '#fbfbfb', accent: '#f04c33' },
+  { id: 'fx-dark', label: 'FleetX Dark', skin: 'cool', dark: true, bg: '#0f0f0f', fg: '#1a1a1a', accent: '#ff6a4d' },
 ]
 const isActive = (t: Theme): boolean => tweaks.skin === t.skin && tweaks.dark === t.dark
 function pick(t: Theme): void {

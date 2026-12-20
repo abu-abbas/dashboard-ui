@@ -73,7 +73,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
               v-if="!hideClose"
               type="button"
               aria-label="Tutup"
-              class="grid size-8 shrink-0 place-items-center rounded-[var(--radius-sm)] text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+              class="grid size-8 shrink-0 place-items-center rounded-[var(--radius-sm)] text-muted-foreground hover:bg-muted hover:text-foreground"
               @click="close"
             >
               <X class="size-4" />

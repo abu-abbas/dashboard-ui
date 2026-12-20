@@ -33,11 +33,11 @@ function segs(v: number): Seg[] {
 }
 const stem = (v: number): { top: number; h: number } => ({ top: 100 - pct(v - 46), h: pct(v - 46) })
 const colour = (i: number, col: 'a' | 'd'): string => {
-  if (i === active.value) return col === 'a' ? 'bg-foreground' : 'bg-primary'
-  return flagged[i] === col ? 'bg-primary' : 'bg-muted-foreground/20'
+  if (i === active.value) return col === 'a' ? 'bg-foreground' : 'bg-brand'
+  return flagged[i] === col ? 'bg-brand' : 'bg-muted-foreground/20'
 }
 const dot = (i: number, col: 'a' | 'd'): string =>
-  i === active.value ? (col === 'a' ? 'bg-foreground' : 'bg-primary') : flagged[i] === col ? 'bg-primary' : 'bg-muted-foreground/25'
+  i === active.value ? (col === 'a' ? 'bg-foreground' : 'bg-brand') : flagged[i] === col ? 'bg-brand' : 'bg-muted-foreground/25'
 </script>
 
 <template>
@@ -54,7 +54,7 @@ const dot = (i: number, col: 'a' | 'd'): string =>
       <div class="flex flex-col items-end gap-3">
         <SegmentedTabs v-model="range" :options="ranges" solid />
         <div class="flex gap-4 text-xs text-muted-foreground">
-          <span class="flex items-center gap-1.5"><i class="size-2 rounded-full bg-primary" />Admitted</span
+          <span class="flex items-center gap-1.5"><i class="size-2 rounded-full bg-brand" />Admitted</span
           ><span class="flex items-center gap-1.5"><i class="size-2 rounded-full bg-foreground" />Discharged</span>
         </div>
       </div>

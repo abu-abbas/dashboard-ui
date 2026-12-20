@@ -40,7 +40,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
           <button
             type="button"
             aria-label="Close"
-            class="grid size-8 place-items-center rounded-[var(--radius-sm)] text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+            class="grid size-8 place-items-center rounded-[var(--radius-sm)] text-muted-foreground hover:bg-muted hover:text-foreground"
             @click="emit('update:open', false)"
           >
             <X class="size-4" />
