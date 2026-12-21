@@ -21,8 +21,8 @@ import CardTitle from '@/components/ui/CardTitle.vue'
   <Card class="w-72">
     <CardHeader>
       <CardDescription>Total Revenue</CardDescription>
-      <CardTitle class="text-[2rem] font-medium leading-none tracking-[-0.03em]">$1,250.00</CardTitle>
-      <CardAction
+      <CardTitle class="col-span-2 text-[2rem] font-medium leading-none tracking-[-0.03em]">$1,250.00</CardTitle>
+      <CardAction class="row-span-1"
         ><Badge variant="success"><TrendingUp />+12.5%</Badge></CardAction
       >
     </CardHeader>

@@ -72,7 +72,8 @@ const item = computed(() =>
   cn(
     'group/item flex w-full items-center gap-3 rounded-[var(--radius-md)] text-left font-medium text-sidebar-foreground outline-none transition-colors hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring',
     tweaks.navMinified ? 'h-8 px-2.5 text-[13px]' : 'h-10 px-3 text-sm',
-    collapsed.value && 'justify-center px-0',
+    // Diciutkan: tombol ikon persegi di tengah, tidak melebar mengikuti kolom.
+    collapsed.value && cn('mx-auto justify-center px-0', tweaks.navMinified ? 'size-8' : 'size-10'),
   ),
 )
 
@@ -92,8 +93,8 @@ function select(n: NavItem): void {
 <template>
   <nav aria-label="Main" class="flex h-full flex-col bg-sidebar text-sidebar-foreground" :class="tweaks.navDark && 'sidebar-dark'">
     <!-- Team switcher (sidebar-07) -->
-    <div class="p-3">
-      <button type="button" :class="cn(item, 'h-12 gap-3 px-2', collapsed && 'px-0')" :title="collapsed ? 'Dashboard UI' : undefined">
+    <div :class="collapsed ? 'px-2 py-3' : 'p-3'">
+      <button type="button" :class="cn(item, 'h-12 gap-3 px-2', collapsed && 'size-10 px-0')" :title="collapsed ? 'Dashboard UI' : undefined">
         <span class="grid size-8 shrink-0 place-items-center rounded-[var(--radius-sm)] bg-sidebar-primary text-sidebar-primary-foreground">
           <Command class="size-4" />
         </span>
@@ -105,7 +106,7 @@ function select(n: NavItem): void {
       </button>
     </div>
 
-    <ScrollArea class="min-h-0 flex-1" viewport-class="px-3 pb-3">
+    <ScrollArea class="min-h-0 flex-1" :viewport-class="collapsed ? 'px-2 pb-3' : 'px-3 pb-3'" :hide-scrollbar="collapsed">
       <div class="space-y-4">
         <section>
           <h3 v-if="!collapsed" class="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">Platform</h3>
@@ -189,8 +190,8 @@ function select(n: NavItem): void {
     </ScrollArea>
 
     <!-- User -->
-    <div class="border-t border-sidebar-border p-3">
-      <button type="button" :class="cn(item, 'h-12 px-2', collapsed && 'px-0')" :title="collapsed ? 'Abu Abbas' : undefined">
+    <div class="border-t border-sidebar-border" :class="collapsed ? 'px-2 py-3' : 'p-3'">
+      <button type="button" :class="cn(item, 'h-12 px-2', collapsed && 'size-10 px-0')" :title="collapsed ? 'Abu Abbas' : undefined">
         <span class="grid size-8 shrink-0 place-items-center rounded-full bg-accent text-xs font-semibold text-accent-foreground">AA</span>
         <span v-if="!collapsed" class="grid flex-1 leading-tight">
           <span class="truncate text-sm font-semibold">Abu Abbas</span>

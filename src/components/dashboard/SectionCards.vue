@@ -29,8 +29,9 @@ const stats: Stat[] = [
     <Card v-for="s in stats" :key="s.label">
       <CardHeader>
         <CardDescription>{{ s.label }}</CardDescription>
-        <CardTitle class="text-[2rem] font-medium leading-none tracking-[-0.03em] tabular-nums">{{ s.value }}</CardTitle>
-        <CardAction>
+        <!-- Badge cuma sebaris dengan label; angka besar di baris sendiri selebar kartu supaya badge tidak terdorong keluar. -->
+        <CardTitle class="col-span-2 text-[2rem] font-medium leading-none tracking-[-0.03em] tabular-nums">{{ s.value }}</CardTitle>
+        <CardAction class="row-span-1">
           <Badge :variant="s.up ? 'success' : 'warning'"><component :is="s.up ? TrendingUp : TrendingDown" />{{ s.delta }}</Badge>
         </CardAction>
       </CardHeader>
