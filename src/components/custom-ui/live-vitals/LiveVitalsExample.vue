@@ -3,7 +3,7 @@ export const meta = {
   title: 'Live vitals',
   group: 'Widgets',
   description:
-    'Trace ECG yang bergerak terus, plus tile vital. Demo ini memakai data simulasi yang berubah pelan; komponennya cukup menerima angka lewat props. Trace bisa dijeda dengan prop paused dan otomatis diam bila pengguna memilih reduced motion. Judul, badge, nilai, chart dan tiap item lewat slot.',
+    'Trace ECG gaya monitor pasien: kursor menggambar dari kiri ke kanan, celah di depannya menghapus garis lama, dan ikon hati berdenyut tiap detak sesuai bpm. Demo ini memakai data simulasi yang berubah pelan; komponennya cukup menerima angka lewat props. Trace bisa dijeda dengan prop paused dan otomatis diam bila pengguna memilih reduced motion. Judul, badge, nilai, chart dan tiap item lewat slot.',
   tokens: ['chart-1', 'muted', 'radius-lg'],
 }
 </script>
