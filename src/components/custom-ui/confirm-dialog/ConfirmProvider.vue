@@ -13,6 +13,9 @@ defineOptions({ name: 'ConfirmProvider' })
     :confirm-text="confirmState.confirmText"
     :cancel-text="confirmState.cancelText"
     :tone="confirmState.tone"
+    :action="confirmState.action"
+    :loading-text="confirmState.loadingText"
+    :error-text="confirmState.errorText"
     @confirm="settleConfirm(true)"
     @cancel="settleConfirm(false)"
   />
