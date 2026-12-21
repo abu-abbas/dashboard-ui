@@ -70,7 +70,7 @@ const collapsed = computed(() => tweaks.navCollapsed)
 
 const item = computed(() =>
   cn(
-    'group/item flex w-full items-center gap-3 rounded-[var(--radius-md)] text-left font-medium text-sidebar-foreground outline-none transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring',
+    'group/item flex w-full items-center gap-3 rounded-[var(--radius-md)] text-left font-medium text-sidebar-foreground outline-none transition-colors hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring',
     tweaks.navMinified ? 'h-8 px-2.5 text-[13px]' : 'h-10 px-3 text-sm',
     collapsed.value && 'justify-center px-0',
   ),
@@ -139,8 +139,13 @@ function select(n: NavItem): void {
                   <button
                     v-else
                     type="button"
-                    class="flex h-8 w-full items-center rounded-[var(--radius-sm)] px-3 text-left text-[13px] font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-                    :class="isChild(n.title, c) && 'bg-sidebar-accent text-sidebar-accent-foreground font-semibold'"
+                    class="flex h-8 w-full items-center rounded-[var(--radius-sm)] px-3 text-left text-[13px] font-medium text-muted-foreground transition-colors"
+                    :class="
+                      isChild(n.title, c)
+                        ? 'bg-sidebar-accent font-semibold text-sidebar-accent-foreground'
+                        : 'hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground'
+                    "
+                    :aria-current="isChild(n.title, c) ? 'page' : undefined"
                     @click="pickChild(n.title, c)"
                   >
                     {{ c }}
