@@ -57,7 +57,7 @@ const cars = [0, 1, 2, 3]
         <button
           type="button"
           aria-label="Zoom out"
-          class="grid size-10 place-items-center rounded-[var(--radius-md)] bg-card hover:bg-accent disabled:opacity-45"
+          class="grid size-10 place-items-center rounded-[var(--radius-md)] bg-card hover:bg-muted disabled:opacity-45"
           :disabled="zoom <= 1"
           @click="zoom = Math.max(1, zoom - 0.25)"
         >
@@ -66,7 +66,7 @@ const cars = [0, 1, 2, 3]
         <button
           type="button"
           aria-label="Zoom in"
-          class="grid size-10 place-items-center rounded-[var(--radius-md)] bg-card hover:bg-accent disabled:opacity-45"
+          class="grid size-10 place-items-center rounded-[var(--radius-md)] bg-card hover:bg-muted disabled:opacity-45"
           :disabled="zoom >= 2"
           @click="zoom = Math.min(2, zoom + 0.25)"
         >

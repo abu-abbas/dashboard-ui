@@ -17,7 +17,7 @@ const vitals = [
     <div class="flex items-center justify-between px-6">
       <h3 class="text-base font-semibold">Live Vitals</h3>
       <div class="flex gap-2">
-        <Badge variant="accent"><i class="size-2 rounded-full bg-primary" />Live</Badge
+        <Badge variant="accent"><i class="size-2 rounded-full bg-brand" />Live</Badge
         ><Badge variant="secondary" class="text-muted-foreground">Cardiology</Badge>
       </div>
     </div>

@@ -13,7 +13,7 @@ defineProps<{ label: string; value: string; icon: Component }>()
       <button
         type="button"
         :aria-label="`Open ${label}`"
-        class="grid size-12 place-items-center rounded-[var(--radius-md)] inset-ring-1 inset-ring-border transition-colors hover:bg-accent"
+        class="grid size-12 place-items-center rounded-[var(--radius-md)] inset-ring-1 inset-ring-border transition-colors hover:bg-muted"
       >
         <ArrowUpRight class="size-5" />
       </button>

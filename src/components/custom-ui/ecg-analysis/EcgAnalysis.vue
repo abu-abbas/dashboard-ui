@@ -27,7 +27,7 @@ const metrics = [
   { label: 'PR interval', value: '162', unit: 'ms', status: 'Normal', tone: 'bg-success' },
   { label: 'QRS duration', value: '94', unit: 'ms', status: 'Normal', tone: 'bg-success' },
   { label: 'QT / QTc', value: '398', unit: 'ms', status: 'Borderline', tone: 'bg-warning' },
-  { label: 'ST segment', value: '+0.2', unit: 'mV', status: 'Review', tone: 'bg-primary' },
+  { label: 'ST segment', value: '+0.2', unit: 'mV', status: 'Review', tone: 'bg-brand' },
   { label: 'Heart axis', value: '+45', unit: '°', status: 'Normal', tone: 'bg-success' },
 ]
 const grid = 'color-mix(in srgb, var(--primary) 9%, transparent)'
@@ -51,7 +51,7 @@ const grid = 'color-mix(in srgb, var(--primary) 9%, transparent)'
         ><span class="text-xs text-muted-foreground">Recorded today, 10:24 AM</span>
       </p>
       <div class="flex gap-2">
-        <Badge variant="accent"><i class="size-2 rounded-full bg-primary" />AI scan live</Badge
+        <Badge variant="accent"><i class="size-2 rounded-full bg-brand" />AI scan live</Badge
         ><Badge variant="secondary" class="text-muted-foreground">25 mm/s · 10 mm/mV</Badge>
       </div>
     </div>
@@ -91,7 +91,7 @@ const grid = 'color-mix(in srgb, var(--primary) 9%, transparent)'
             clip-path="url(#ecg-before)"
           />
         </svg>
-        <div class="pointer-events-none absolute inset-y-0 w-0.5 bg-primary" :style="{ left: `${scan * 100}%` }">
+        <div class="pointer-events-none absolute inset-y-0 w-0.5 bg-brand" :style="{ left: `${scan * 100}%` }">
           <i class="absolute top-1/2 size-4 -translate-x-[7px] -translate-y-1/2 rounded-full bg-card inset-ring-2 inset-ring-primary" />
         </div>
         <span
@@ -104,7 +104,7 @@ const grid = 'color-mix(in srgb, var(--primary) 9%, transparent)'
         >
         <span
           class="pointer-events-none absolute left-[48%] top-[6%] flex items-center gap-1.5 rounded-[var(--radius-pill)] bg-panel px-3 py-1.5 text-xs font-medium text-panel-foreground"
-          ><i class="size-2 rounded-full bg-primary" />ST elevation <span class="text-panel-muted">+0.2 mV</span></span
+          ><i class="size-2 rounded-full bg-brand" />ST elevation <span class="text-panel-muted">+0.2 mV</span></span
         >
         <span
           class="pointer-events-none absolute bottom-[8%] rounded-[var(--radius-pill)] bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground"
