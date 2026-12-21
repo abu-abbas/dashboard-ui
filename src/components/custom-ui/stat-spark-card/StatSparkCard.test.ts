@@ -19,3 +19,16 @@ describe('StatSparkCard', () => {
     expect(wrapper.find('svg.overflow-visible circle').exists()).toBe(true)
   })
 })
+
+describe('StatSparkCard props', () => {
+  it('memformat angka dengan prefix, locale dan satuan', () => {
+    const wrapper = mount(StatSparkCard, { props: { label: 'Revenue', value: 482000, prefix: 'Rp', locale: 'id-ID', unit: 'IDR', points: [1, 2] } })
+    expect(wrapper.get('[data-slot="metric-value"]').text()).toBe('Rp482.000IDR')
+  })
+
+  it('tetap aman tanpa titik dan bisa memakai slot note', () => {
+    const wrapper = mount(StatSparkCard, { props: { label: 'X', value: 1 }, slots: { note: '<i>catatan</i>' } })
+    expect(wrapper.html()).toContain('<i>catatan</i>')
+    expect(wrapper.html()).not.toContain('NaN')
+  })
+})

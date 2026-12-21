@@ -17,6 +17,7 @@ import { PerformanceOverview } from '@/components/custom-ui/performance-overview
 import { RouteMap } from '@/components/custom-ui/route-map'
 import SectionCards from '@/components/dashboard/SectionCards.vue'
 import { StatSparkCard } from '@/components/custom-ui/stat-spark-card'
+import * as sample from '@/data/dashboard-sample'
 
 interface Row extends Record<string, unknown> {
   id: number
@@ -66,31 +67,49 @@ const selected = ref<(string | number)[]>([])
         <StatSparkCard
           id="patients"
           label="Total patients"
-          value="1,248"
+          :value="1248"
           note="vs 1,197 last month"
           :icon="Users"
           :points="[30, 36, 34, 26, 28, 38, 36, 44, 52, 58]"
         />
         <BedOccupancyCard />
       </div>
-      <LiveVitals class="lg:col-span-2" />
+      <LiveVitals class="lg:col-span-2" :value="72" note="normal 60–100" tag="Cardiology" :items="sample.vitals" />
     </div>
-    <AdmissionsChart />
-    <EcgAnalysis />
-    <MonthlyPerformance />
+    <AdmissionsChart
+      :labels="sample.admissionLabels"
+      :series="sample.admissionSeries"
+      :total="4566"
+      total-caption="admissions in November"
+      :target="100"
+      :active="4"
+      :flagged="{ 0: 1, 3: 0, 10: 1 }"
+    />
+    <EcgAnalysis
+      subtitle="Rahim Ahmed · ECG #4821"
+      :value="72"
+      note="Recorded today, 10:24 AM"
+      live-label="AI scan live"
+      :badges="['25 mm/s · 10 mm/mV']"
+      :annotations="sample.ecgAnnotations"
+      :highlight="[56, 3]"
+      scan-label="AI scanning…"
+      :metrics="sample.ecgMetrics"
+    />
+    <MonthlyPerformance :series="sample.performanceSeries" :active="10" period="November 2026 · all departments" range-label="Jan – Nov 2026" />
     <h2 class="pt-2 text-xl font-semibold tracking-tight">Logistics overview</h2>
     <div class="grid gap-5 lg:grid-cols-3">
       <div class="space-y-5">
         <div class="grid grid-cols-2 gap-4">
-          <MetricTile label="Container Health" value="92%" :icon="Container" />
-          <MetricTile label="Temperature" value="22°C" :icon="Thermometer" />
-          <MetricTile label="Humidity" value="48%" :icon="Droplet" />
+          <MetricTile label="Container Health" :value="92" unit="%" :icon="Container" />
+          <MetricTile label="Temperature" :value="22" symbol="°" unit="C" :icon="Thermometer" />
+          <MetricTile label="Humidity" :value="48" unit="%" :icon="Droplet" />
           <MetricTile label="Last Inspection" value="May 18, 2024" :icon="CalendarDays" />
         </div>
-        <FlatcarInfo />
+        <FlatcarInfo flatcar-id="#BNSF270668" :rows="sample.flatcarRows" />
       </div>
       <div class="space-y-5 lg:col-span-2">
-        <div class="grid gap-5 md:grid-cols-2"><PerformanceOverview /><RouteMap /></div>
+        <div class="grid gap-5 md:grid-cols-2"><PerformanceOverview :bars="sample.performanceBars" /><RouteMap :stops="sample.routeStops" /></div>
         <ContainerList />
       </div>
     </div>
