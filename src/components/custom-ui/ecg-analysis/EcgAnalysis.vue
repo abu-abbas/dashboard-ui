@@ -1,35 +1,81 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed } from 'vue'
 import { MoreVertical } from 'lucide-vue-next'
 import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
 import Card from '@/components/ui/Card.vue'
+import MetricValue from '@/components/ui/MetricValue.vue'
 import SegmentedTabs from '@/components/ui/SegmentedTabs.vue'
 import { ecgPath } from '@/lib/ecg'
+import { toneDot, type MetricItem } from '@/lib/widget-types'
+import type { EcgAnnotation, EcgLead } from './types'
 
-type Lead = 'I' | 'II' | 'V1' | 'V5'
-const lead = ref<Lead>('II')
-const leads: { value: Lead; label: string }[] = [
-  { value: 'I', label: 'Lead I' },
-  { value: 'II', label: 'Lead II' },
-  { value: 'V1', label: 'V1' },
-  { value: 'V5', label: 'V5' },
-]
-const path = ecgPath(7, 1000, 120, 78)
-const scan = ref(0.8)
+defineOptions({ name: 'EcgAnalysis' })
+
+const props = withDefaults(
+  defineProps<{
+    title?: string
+    /** Badge di samping judul, mis. nama pasien dan nomor rekaman. */
+    subtitle?: string
+    /** Angka utama (detak jantung). */
+    value: number | string
+    unit?: string
+    /** Teks kecil di samping angka, mis. waktu rekaman. */
+    note?: string
+    leads?: EcgLead[]
+    /** Badge status di atas trace. */
+    badges?: string[]
+    /** Tampilkan badge "AI scan live" dengan titik oranye. */
+    liveLabel?: string
+    beats?: number
+    annotations?: EcgAnnotation[]
+    /** Pita sorotan di trace, dalam persen [mulai, lebar]. */
+    highlight?: [number, number]
+    /** Label pil yang mengikuti garis scan. Kosongkan untuk menyembunyikan. */
+    scanLabel?: string
+    metrics?: MetricItem[]
+  }>(),
+  {
+    title: 'ECG Analysis',
+    subtitle: undefined,
+    unit: undefined,
+    note: undefined,
+    leads: () => [
+      { value: 'I', label: 'Lead I' },
+      { value: 'II', label: 'Lead II' },
+      { value: 'V1', label: 'V1' },
+      { value: 'V5', label: 'V5' },
+    ],
+    badges: () => [],
+    liveLabel: undefined,
+    beats: 7,
+    annotations: () => [],
+    highlight: undefined,
+    scanLabel: undefined,
+    metrics: () => [],
+  },
+)
+const lead = defineModel<string>('lead', { default: 'II' })
+/** Posisi garis scan, 0..1. */
+const scan = defineModel<number>('scan', { default: 0.8 })
+const emit = defineEmits<{ more: [] }>()
+defineSlots<{
+  title?: () => unknown
+  actions?: () => unknown
+  value?: () => unknown
+  badges?: () => unknown
+  overlay?: () => unknown
+  metric?: (p: { metric: MetricItem; index: number }) => unknown
+}>()
+
+const path = computed(() => ecgPath(Math.max(1, props.beats), 1000, 120, 78))
 function onMove(e: MouseEvent): void {
   const r = (e.currentTarget as HTMLElement).getBoundingClientRect()
   if (r.width === 0) return
   scan.value = Math.min(0.97, Math.max(0.05, (e.clientX - r.left) / r.width))
 }
-
-const metrics = [
-  { label: 'PR interval', value: '162', unit: 'ms', status: 'Normal', tone: 'bg-success' },
-  { label: 'QRS duration', value: '94', unit: 'ms', status: 'Normal', tone: 'bg-success' },
-  { label: 'QT / QTc', value: '398', unit: 'ms', status: 'Borderline', tone: 'bg-warning' },
-  { label: 'ST segment', value: '+0.2', unit: 'mV', status: 'Review', tone: 'bg-brand' },
-  { label: 'Heart axis', value: '+45', unit: '°', status: 'Normal', tone: 'bg-success' },
-]
+const leadLabel = computed(() => props.leads.find((l) => l.value === lead.value)?.label ?? lead.value)
+const annDot = { success: 'bg-success', warning: 'bg-warning', brand: 'bg-brand', destructive: 'bg-destructive', foreground: 'bg-foreground' } as const
 const grid = 'color-mix(in srgb, var(--primary) 9%, transparent)'
 </script>
 
@@ -37,22 +83,30 @@ const grid = 'color-mix(in srgb, var(--primary) 9%, transparent)'
   <Card>
     <div class="flex flex-wrap items-center justify-between gap-3 px-6">
       <div class="flex flex-wrap items-center gap-3">
-        <h3 class="text-base font-semibold">ECG Analysis</h3>
-        <Badge variant="secondary" class="text-muted-foreground">Rahim Ahmed · ECG #4821</Badge>
+        <h3 class="text-base font-semibold">
+          <slot name="title">{{ title }}</slot>
+        </h3>
+        <Badge v-if="subtitle" variant="secondary" class="text-muted-foreground">{{ subtitle }}</Badge>
       </div>
       <div class="flex items-center gap-2">
-        <SegmentedTabs v-model="lead" :options="leads" solid />
-        <Button variant="ghost" size="icon-sm" aria-label="More"><MoreVertical /></Button>
+        <slot name="actions">
+          <SegmentedTabs v-if="leads.length" v-model="lead" :options="leads" solid />
+          <Button variant="ghost" size="icon-sm" aria-label="More" @click="emit('more')"><MoreVertical /></Button>
+        </slot>
       </div>
     </div>
     <div class="flex flex-wrap items-end justify-between gap-3 px-6">
       <p class="flex items-baseline gap-3">
-        <span class="text-[3.5rem] font-light leading-none tracking-[-0.04em] tabular-nums">72</span
-        ><span class="text-xs text-muted-foreground">Recorded today, 10:24 AM</span>
+        <slot name="value">
+          <MetricValue :value="value" class="text-[3.5rem] font-light leading-none tracking-[-0.04em]" />
+          <span class="text-xs text-muted-foreground">{{ [unit, note].filter(Boolean).join(' · ') }}</span>
+        </slot>
       </p>
-      <div class="flex gap-2">
-        <Badge variant="accent"><i class="size-2 rounded-full bg-brand" />AI scan live</Badge
-        ><Badge variant="secondary" class="text-muted-foreground">25 mm/s · 10 mm/mV</Badge>
+      <div class="flex flex-wrap gap-2">
+        <slot name="badges">
+          <Badge v-if="liveLabel" variant="accent"><i class="size-2 rounded-full bg-brand" />{{ liveLabel }}</Badge>
+          <Badge v-for="b in badges" :key="b" variant="secondary" class="text-muted-foreground">{{ b }}</Badge>
+        </slot>
       </div>
     </div>
     <div class="px-6">
@@ -63,7 +117,7 @@ const grid = 'color-mix(in srgb, var(--primary) 9%, transparent)'
           backgroundSize: '24px 24px',
         }"
         role="img"
-        :aria-label="`ECG trace, lead ${lead}`"
+        :aria-label="`ECG trace, ${leadLabel}`"
         @mousemove="onMove"
       >
         <svg viewBox="0 0 1000 240" preserveAspectRatio="none" class="absolute inset-0 size-full">
@@ -71,7 +125,7 @@ const grid = 'color-mix(in srgb, var(--primary) 9%, transparent)'
             <clipPath id="ecg-before"><rect x="0" y="0" :width="scan * 1000" height="240" /></clipPath>
             <clipPath id="ecg-after"><rect :x="scan * 1000" y="0" :width="1000 - scan * 1000" height="240" /></clipPath>
           </defs>
-          <rect x="560" y="0" width="30" height="240" fill="var(--primary)" opacity="0.12" />
+          <rect v-if="highlight" :x="highlight[0] * 10" y="0" :width="highlight[1] * 10" height="240" fill="var(--primary)" opacity="0.12" />
           <path
             :d="path"
             fill="none"
@@ -95,34 +149,46 @@ const grid = 'color-mix(in srgb, var(--primary) 9%, transparent)'
           <i class="absolute top-1/2 size-4 -translate-x-[7px] -translate-y-1/2 rounded-full bg-card inset-ring-2 inset-ring-primary" />
         </div>
         <span
-          class="pointer-events-none absolute left-[24%] top-[14%] flex items-center gap-1.5 rounded-[var(--radius-pill)] bg-card px-3 py-1 text-xs font-medium shadow-[var(--shadow-sm)]"
-          ><i class="size-2 rounded-full bg-foreground" />QRS 94 ms</span
+          v-for="a in annotations"
+          :key="a.label"
+          class="pointer-events-none absolute flex items-center gap-1.5 rounded-[var(--radius-pill)] px-3 py-1 text-xs font-medium"
+          :class="a.variant === 'panel' ? 'bg-panel py-1.5 text-panel-foreground' : 'bg-card shadow-[var(--shadow-sm)]'"
+          :style="{ left: `${a.x}%`, ...(a.bottom !== undefined ? { bottom: `${a.bottom}%` } : { top: `${a.y ?? 0}%` }) }"
+          ><i class="size-2 rounded-full" :class="annDot[a.tone ?? 'foreground']" />{{ a.label
+          }}<span v-if="a.detail" :class="a.variant === 'panel' ? 'text-panel-muted' : 'text-muted-foreground'">{{ a.detail }}</span></span
         >
         <span
-          class="pointer-events-none absolute bottom-[10%] left-[7%] flex items-center gap-1.5 rounded-[var(--radius-pill)] bg-card px-3 py-1 text-xs font-medium shadow-[var(--shadow-sm)]"
-          ><i class="size-2 rounded-full bg-success" />P wave · normal</span
-        >
-        <span
-          class="pointer-events-none absolute left-[48%] top-[6%] flex items-center gap-1.5 rounded-[var(--radius-pill)] bg-panel px-3 py-1.5 text-xs font-medium text-panel-foreground"
-          ><i class="size-2 rounded-full bg-brand" />ST elevation <span class="text-panel-muted">+0.2 mV</span></span
-        >
-        <span
+          v-if="scanLabel"
           class="pointer-events-none absolute bottom-[8%] rounded-[var(--radius-pill)] bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground"
           :style="{ left: `${Math.min(scan * 100 + 1, 82)}%` }"
-          >AI scanning…</span
+          >{{ scanLabel }}</span
         >
+        <slot name="overlay" />
       </div>
     </div>
-    <div class="@container px-6">
+    <div v-if="metrics.length" class="@container px-6">
       <div class="grid grid-cols-2 gap-3 @xl:grid-cols-3 @4xl:grid-cols-5">
-        <div v-for="m in metrics" :key="m.label" class="rounded-[var(--radius-lg)] bg-muted/70 p-4">
-          <div class="flex items-start justify-between gap-2">
-            <p class="text-sm text-muted-foreground">{{ m.label }}</p>
-            <span class="flex items-center gap-1.5 text-xs text-muted-foreground"><i class="size-2 rounded-full" :class="m.tone" />{{ m.status }}</span>
-          </div>
-          <p class="mt-3 flex items-baseline gap-1.5">
-            <span class="text-2xl tracking-[-0.02em] tabular-nums">{{ m.value }}</span><span class="text-xs text-muted-foreground">{{ m.unit }}</span>
-          </p>
+        <div v-for="(m, i) in metrics" :key="m.label" class="rounded-[var(--radius-lg)] bg-muted/70 p-4">
+          <slot name="metric" :metric="m" :index="i">
+            <div class="flex items-start justify-between gap-2">
+              <p class="text-sm text-muted-foreground">{{ m.label }}</p>
+              <span v-if="m.status" class="flex items-center gap-1.5 text-xs text-muted-foreground"
+                ><i class="size-2 rounded-full" :class="toneDot[m.tone ?? 'muted']" />{{ m.status }}</span
+              >
+            </div>
+            <p class="mt-3">
+              <MetricValue
+                :value="m.value"
+                :unit="m.unit"
+                :symbol="m.symbol"
+                :prefix="m.prefix"
+                :decimals="m.decimals"
+                :signed="m.signed"
+                unit-style="muted"
+                class="text-2xl tracking-[-0.02em]"
+              />
+            </p>
+          </slot>
         </div>
       </div>
     </div>
