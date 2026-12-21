@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { Check, ChevronLeft, ChevronRight, Copy } from 'lucide-vue-next'
 import Badge from '@/components/ui/Badge.vue'
 import Button from '@/components/ui/Button.vue'
+import ScrollArea from '@/components/ui/ScrollArea.vue'
 import { navigate } from '@/composables/useRoute'
 import { registry } from '@/registry'
 
@@ -50,10 +51,9 @@ async function copy(): Promise<void> {
           <span class="text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">{{ entry.slug }}.demo.vue</span>
           <Button variant="ghost" size="icon-sm" aria-label="Copy code" @click="copy"><Check v-if="copied" /><Copy v-else /></Button>
         </div>
-        <pre
-          class="overflow-x-auto px-5 pb-5 font-mono text-[12px] leading-6"
-          :class="!expanded && 'max-h-28 overflow-hidden'"
-        ><code>{{ entry.source }}</code></pre>
+        <ScrollArea orientation="horizontal" :class="expanded ? undefined : 'max-h-28'">
+          <pre class="px-5 pb-5 font-mono text-[12px] leading-6"><code>{{ entry.source }}</code></pre>
+        </ScrollArea>
         <div v-if="!expanded" class="absolute inset-x-0 bottom-0 flex h-24 items-end justify-center bg-gradient-to-t from-card to-transparent pb-4">
           <Button variant="outline" size="sm" @click="expanded = true">View Code</Button>
         </div>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted } from 'vue'
 import { X } from 'lucide-vue-next'
+import ScrollArea from './ScrollArea.vue'
 
 const props = defineProps<{ open: boolean; title: string }>()
 const emit = defineEmits<{ 'update:open': [value: boolean] }>()
@@ -46,7 +47,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
             <X class="size-4" />
           </button>
         </header>
-        <div class="flex-1 overflow-y-auto"><slot /></div>
+        <ScrollArea class="min-h-0 flex-1"><slot /></ScrollArea>
       </aside>
     </Transition>
   </Teleport>

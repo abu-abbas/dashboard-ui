@@ -153,6 +153,10 @@ function toggleAll(on: boolean): void {
   --el-text-color-placeholder: var(--muted-foreground);
   --el-border-color-lighter: var(--border);
   --el-font-size-base: 14px;
+  --el-scrollbar-bg-color: var(--muted-foreground);
+  --el-scrollbar-opacity: 0.35;
+  --el-scrollbar-hover-bg-color: var(--muted-foreground);
+  --el-scrollbar-hover-opacity: 0.55;
   font-family: inherit;
 }
 .data-table .el-table {

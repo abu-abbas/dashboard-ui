@@ -44,6 +44,7 @@ Token names are the standard shadcn-vue variables (`background`, `foreground`, `
 - **Panel:** one inverted `panel` per screen (AI summary, chat, export). It stays dark in every light theme.
 - **Shape:** soft square by default (`radius-md` 14px buttons, `radius-sm` 10px badges and chips). Pill (`radius-pill`) is optional: set `data-shape="pill"` and keep buttons, badges, tabs and search in the same shape.
 - **Charts:** hero series `chart-1` (orange), highlight `chart-2` (ink), soft series `chart-3` (peach), `chart-4` (grey), `chart-5` (light grey). No lilac or sage. Unselected bars are hatched `muted` with a peach gradient fill.
+- **Scroll:** every scrollable region uses `ScrollArea` (`src/components/ui/ScrollArea.vue`, reka-ui) instead of the native scrollbar. The page itself and Element Plus tables (which use their own `el-scrollbar`, skinned to `muted-foreground`) stay as they are.
 - **Motion:** short fades and slides; honour `prefers-reduced-motion`.
 
 ## Iconography
