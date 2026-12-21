@@ -26,6 +26,11 @@ describe('StatSparkCard props', () => {
     expect(wrapper.get('[data-slot="metric-value"]').text()).toBe('Rp482.000IDR')
   })
 
+  it('menyingkat angka besar dengan compact', () => {
+    const wrapper = mount(StatSparkCard, { props: { label: 'Revenue', value: 482000, prefix: 'Rp', locale: 'id-ID', compact: true, points: [1, 2] } })
+    expect(wrapper.get('[data-slot="metric-value"]').text().replace(/\s/g, ' ')).toBe('Rp482 rb')
+  })
+
   it('tetap aman tanpa titik dan bisa memakai slot note', () => {
     const wrapper = mount(StatSparkCard, { props: { label: 'X', value: 1 }, slots: { note: '<i>catatan</i>' } })
     expect(wrapper.html()).toContain('<i>catatan</i>')

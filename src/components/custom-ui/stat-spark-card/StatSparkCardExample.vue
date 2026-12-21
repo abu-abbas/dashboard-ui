@@ -23,7 +23,16 @@ import StatSparkCard from './StatSparkCard.vue'
       :icon="Users"
       :points="[30, 36, 34, 26, 28, 38, 36, 44, 52, 58]"
     />
-    <StatSparkCard label="Revenue" :value="482000" prefix="Rp" locale="id-ID" :icon="Wallet" color="var(--chart-2)" :points="[12, 18, 15, 22, 20, 26, 31]">
+    <StatSparkCard
+      label="Revenue"
+      :value="482000"
+      prefix="Rp"
+      locale="id-ID"
+      compact
+      :icon="Wallet"
+      color="var(--chart-2)"
+      :points="[12, 18, 15, 22, 20, 26, 31]"
+    >
       <template #note><span class="text-success">+6.1%</span> vs Oktober</template>
     </StatSparkCard>
   </div>
