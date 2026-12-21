@@ -20,6 +20,7 @@ import {
   FileBarChart,
   Blocks,
 } from 'lucide-vue-next'
+import ScrollArea from '@/components/ui/ScrollArea.vue'
 import { cn } from '@/lib/utils'
 import { tweaks } from '@/composables/useTweaks'
 import { navigate, path } from '@/composables/useRoute'
@@ -104,81 +105,83 @@ function select(n: NavItem): void {
       </button>
     </div>
 
-    <div class="flex-1 space-y-4 overflow-y-auto overflow-x-hidden px-3 pb-3">
-      <section>
-        <h3 v-if="!collapsed" class="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">Platform</h3>
-        <ul class="space-y-0.5">
-          <li v-for="n in main" :key="n.title">
-            <button
-              type="button"
-              :class="
-                cn(
-                  item,
-                  isActive(n) &&
-                    !n.children &&
-                    'bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary hover:text-sidebar-primary-foreground',
-                )
-              "
-              :title="collapsed ? n.title : undefined"
-              :aria-expanded="n.children ? !!open[n.title] : undefined"
-              @click="select(n)"
-            >
-              <component :is="n.icon" class="size-4 shrink-0" />
-              <template v-if="!collapsed">
-                <span class="flex-1 truncate">{{ n.title }}</span>
-                <ChevronRight v-if="n.children" class="size-4 text-muted-foreground transition-transform" :class="open[n.title] && 'rotate-90'" />
-              </template>
-            </button>
-            <ul v-if="n.children && open[n.title] && !collapsed" class="ml-5 mt-0.5 space-y-0.5 border-l border-sidebar-border pl-3">
-              <li v-for="c in n.children" :key="typeof c === 'string' ? c : c.heading">
-                <p v-if="typeof c !== 'string'" class="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
-                  {{ c.heading }}
-                </p>
-                <button
-                  v-else
-                  type="button"
-                  class="flex h-8 w-full items-center rounded-[var(--radius-sm)] px-3 text-left text-[13px] font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-                  :class="isChild(n.title, c) && 'bg-sidebar-accent text-sidebar-accent-foreground font-semibold'"
-                  @click="pickChild(n.title, c)"
-                >
-                  {{ c }}
-                </button>
-              </li>
-            </ul>
-          </li>
-        </ul>
-      </section>
+    <ScrollArea class="min-h-0 flex-1" viewport-class="px-3 pb-3">
+      <div class="space-y-4">
+        <section>
+          <h3 v-if="!collapsed" class="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">Platform</h3>
+          <ul class="space-y-0.5">
+            <li v-for="n in main" :key="n.title">
+              <button
+                type="button"
+                :class="
+                  cn(
+                    item,
+                    isActive(n) &&
+                      !n.children &&
+                      'bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary hover:text-sidebar-primary-foreground',
+                  )
+                "
+                :title="collapsed ? n.title : undefined"
+                :aria-expanded="n.children ? !!open[n.title] : undefined"
+                @click="select(n)"
+              >
+                <component :is="n.icon" class="size-4 shrink-0" />
+                <template v-if="!collapsed">
+                  <span class="flex-1 truncate">{{ n.title }}</span>
+                  <ChevronRight v-if="n.children" class="size-4 text-muted-foreground transition-transform" :class="open[n.title] && 'rotate-90'" />
+                </template>
+              </button>
+              <ul v-if="n.children && open[n.title] && !collapsed" class="ml-5 mt-0.5 space-y-0.5 border-l border-sidebar-border pl-3">
+                <li v-for="c in n.children" :key="typeof c === 'string' ? c : c.heading">
+                  <p v-if="typeof c !== 'string'" class="px-3 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+                    {{ c.heading }}
+                  </p>
+                  <button
+                    v-else
+                    type="button"
+                    class="flex h-8 w-full items-center rounded-[var(--radius-sm)] px-3 text-left text-[13px] font-medium text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                    :class="isChild(n.title, c) && 'bg-sidebar-accent text-sidebar-accent-foreground font-semibold'"
+                    @click="pickChild(n.title, c)"
+                  >
+                    {{ c }}
+                  </button>
+                </li>
+              </ul>
+            </li>
+          </ul>
+        </section>
 
-      <section>
-        <h3 v-if="!collapsed" class="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">Documents</h3>
-        <hr v-else class="mx-2 mb-2 border-sidebar-border" />
-        <ul class="space-y-0.5">
-          <li v-for="n in documents" :key="n.title">
-            <button
-              type="button"
-              :class="cn(item, active === n.title && 'bg-sidebar-accent text-sidebar-accent-foreground')"
-              :title="collapsed ? n.title : undefined"
-              @click="select(n)"
-            >
-              <component :is="n.icon" class="size-4 shrink-0" />
-              <span v-if="!collapsed" class="truncate">{{ n.title }}</span>
-            </button>
-          </li>
-        </ul>
-      </section>
+        <section>
+          <h3 v-if="!collapsed" class="px-3 pb-1.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-muted-foreground">Documents</h3>
+          <hr v-else class="mx-2 mb-2 border-sidebar-border" />
+          <ul class="space-y-0.5">
+            <li v-for="n in documents" :key="n.title">
+              <button
+                type="button"
+                :class="cn(item, active === n.title && 'bg-sidebar-accent text-sidebar-accent-foreground')"
+                :title="collapsed ? n.title : undefined"
+                @click="select(n)"
+              >
+                <component :is="n.icon" class="size-4 shrink-0" />
+                <span v-if="!collapsed" class="truncate">{{ n.title }}</span>
+              </button>
+            </li>
+          </ul>
+        </section>
 
-      <section class="mt-auto">
-        <hr class="mx-2 mb-2 border-sidebar-border" />
-        <ul class="space-y-0.5">
-          <li v-for="n in secondary" :key="n.title">
-            <button type="button" :class="item" :title="collapsed ? n.title : undefined">
-              <component :is="n.icon" class="size-4 shrink-0" />
-              <span v-if="!collapsed" class="truncate">{{ n.title }}</span>
-            </button>
-          </li>
-        </ul>
-      </section>
-    </div>
+        <section class="mt-auto">
+          <hr class="mx-2 mb-2 border-sidebar-border" />
+          <ul class="space-y-0.5">
+            <li v-for="n in secondary" :key="n.title">
+              <button type="button" :class="item" :title="collapsed ? n.title : undefined">
+                <component :is="n.icon" class="size-4 shrink-0" />
+                <span v-if="!collapsed" class="truncate">{{ n.title }}</span>
+              </button>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </ScrollArea>
 
     <!-- User -->
     <div class="border-t border-sidebar-border p-3">
