@@ -1,6 +1,7 @@
 import { mount } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import LiveVitals from './LiveVitals.vue'
+import LiveVitalsExample from './LiveVitalsExample.vue'
 
 const items = [
   { label: 'Blood pressure', value: '118/76', unit: 'mmHg' },
@@ -31,5 +32,81 @@ describe('LiveVitals', () => {
     expect(wrapper.text()).toContain('Ruang 3')
     expect(wrapper.text()).not.toContain('Cardiology')
     expect(wrapper.html()).toContain('<b>Temperature!</b>')
+  })
+})
+
+describe('LiveVitals animasi', () => {
+  let frames: FrameRequestCallback[] = []
+  beforeEach(() => {
+    frames = []
+    vi.stubGlobal(
+      'requestAnimationFrame',
+      vi.fn((cb: FrameRequestCallback) => frames.push(cb)),
+    )
+    vi.stubGlobal('cancelAnimationFrame', vi.fn())
+  })
+  afterEach(() => vi.unstubAllGlobals())
+  const runFrame = (t: number) => frames.shift()?.(t)
+
+  it('menggeser trace sesuai bpm dan berhenti saat unmount', () => {
+    const wrapper = mount(LiveVitals, { props: { value: 72, beats: 4 } })
+    expect(wrapper.get('svg[role="img"]').attributes('data-state')).toBe('running')
+    runFrame(1000)
+    runFrame(2000)
+    // 1 detik pada 72 bpm = 1,2 detak; satu detak selebar 1000/4 = 250 unit.
+    expect(wrapper.get('svg[role="img"] g g').attributes('transform')).toBe('translate(-300.00 0)')
+    wrapper.unmount()
+    expect(cancelAnimationFrame).toHaveBeenCalled()
+  })
+
+  it('prop bpm mengatur kecepatan bila value berupa teks', () => {
+    const wrapper = mount(LiveVitals, { props: { value: '--', bpm: 60, beats: 4 } })
+    runFrame(1000)
+    runFrame(1500)
+    expect(wrapper.get('svg[role="img"] g g').attributes('transform')).toBe('translate(-125.00 0)')
+  })
+
+  it('tidak bergerak saat paused dan jalan lagi saat dilanjutkan', async () => {
+    const wrapper = mount(LiveVitals, { props: { value: 72, paused: true } })
+    expect(requestAnimationFrame).not.toHaveBeenCalled()
+    expect(wrapper.get('svg[role="img"]').attributes('data-state')).toBe('paused')
+    await wrapper.setProps({ paused: false })
+    expect(requestAnimationFrame).toHaveBeenCalledTimes(1)
+    await wrapper.setProps({ paused: true })
+    expect(cancelAnimationFrame).toHaveBeenCalled()
+  })
+
+  it('diam bila pengguna memilih reduced motion', async () => {
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn(() => ({ matches: true, addEventListener: vi.fn(), removeEventListener: vi.fn() })),
+    )
+    const wrapper = mount(LiveVitals, { props: { value: 72 } })
+    await wrapper.vm.$nextTick()
+    expect(requestAnimationFrame).not.toHaveBeenCalled()
+    expect(wrapper.get('svg[role="img"]').attributes('data-state')).toBe('paused')
+  })
+})
+
+describe('LiveVitalsExample', () => {
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.restoreAllMocks()
+  })
+
+  it('mengubah angka simulasi tiap interval, bisa dijeda, dan membersihkan timer', async () => {
+    vi.useFakeTimers()
+    vi.spyOn(Math, 'random').mockReturnValue(1)
+    const clear = vi.spyOn(globalThis, 'clearInterval')
+    const wrapper = mount(LiveVitalsExample)
+    expect(wrapper.get('[data-slot="metric-value"]').text()).toBe('72')
+    await vi.advanceTimersByTimeAsync(1500)
+    expect(wrapper.get('[data-slot="metric-value"]').text()).toBe('74')
+    await wrapper.get('button').trigger('click')
+    await vi.advanceTimersByTimeAsync(3000)
+    expect(wrapper.get('[data-slot="metric-value"]').text()).toBe('74')
+    expect(wrapper.get('svg[role="img"]').attributes('data-state')).toBe('paused')
+    wrapper.unmount()
+    expect(clear).toHaveBeenCalled()
   })
 })
