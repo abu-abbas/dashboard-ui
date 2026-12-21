@@ -1,6 +1,6 @@
 # Dashboard UI
 
-Design system for shadcn-vue dashboards, taken from two references: **Medisense** (healthcare) and **FleetX** (logistics). Neutral grey canvas, white cards, ink-black type and panels, and one orange that marks only what needs attention. Two skins: Medisense (skin id `warm`) and FleetX (skin id `cool`).
+Design system for shadcn-vue dashboards, taken from two references: **Medisense** (healthcare) and **FleetX** (logistics). Neutral grey canvas, white cards, ink-black type and panels, and one orange that marks only what needs attention. Two skins: Warm (palette from Medisense) and Cool (palette from FleetX).
 
 ## Themes and skins
 
@@ -8,10 +8,10 @@ One token set, four themes = 2 skins × 2 modes. Switch with `data-theme` here; 
 
 | Theme id | Skin | Mode | Feel |
 | --- | --- | --- | --- |
-| `light` | Medisense | Light | `#f4f4f4` canvas, white cards, ink `primary` (black buttons, active pill), orange `brand` for attention |
-| `dark` | Medisense | Dark | Neutral near-black, lifted `panel`, `primary` flips to near-white |
-| `cool-light` | FleetX | Light | `#eeeeee` canvas, off-white tiles, red-orange `primary` (active rail square, main action), ink panel |
-| `cool-dark` | FleetX | Dark | Neutral black, brighter red-orange |
+| `light` | Warm | Light | `#f4f4f4` canvas, white cards, ink `primary` (black buttons, active pill), orange `brand` for attention |
+| `dark` | Warm | Dark | Neutral near-black, lifted `panel`, `primary` flips to near-white |
+| `cool-light` | Cool | Light | `#eeeeee` canvas, off-white tiles, red-orange `primary` (active rail square, main action), ink panel |
+| `cool-dark` | Cool | Dark | Neutral black, brighter red-orange |
 
 Token names are the standard shadcn-vue variables (`background`, `foreground`, `card`, `primary`, `muted`, `accent`, `destructive`, `border`, `input`, `ring`, `chart-1…5`, `sidebar-*`) plus five additions: `panel`, `panel-foreground`, `panel-muted`, `brand`, and status pairs (`success`, `warning`, `info` with `-soft`).
 
@@ -39,7 +39,7 @@ Token names are the standard shadcn-vue variables (`background`, `foreground`, `
 ## Visual foundations
 
 - **Surfaces:** `background` canvas, `card` tiles at `radius-xl` (28px) with `shadow-card`. Inner tiles use `muted` at `radius-lg`.
-- **Primary** (`primary`) fills the main action and the active pill: ink in Medisense, red-orange in FleetX. **Brand** (`brand`) is the attention orange: hero tile, the highlighted data series, live and alert dots. Never small text on it; text on `brand` uses `panel`.
+- **Primary** (`primary`) fills the main action and the active pill: ink in Warm, red-orange in Cool. **Brand** (`brand`) is the attention orange: hero tile, the highlighted data series, live and alert dots. Never small text on it; text on `brand` uses `panel`.
 - **Hover** uses `muted`, not `accent`. `accent` (peach) is only for soft attention: accent badges and the empty-state icon.
 - **Panel:** one inverted `panel` per screen (AI summary, chat, export). It stays dark in every light theme.
 - **Shape:** soft square by default (`radius-md` 14px buttons, `radius-sm` 10px badges and chips). Pill (`radius-pill`) is optional: set `data-shape="pill"` and keep buttons, badges, tabs and search in the same shape.
@@ -48,7 +48,7 @@ Token names are the standard shadcn-vue variables (`background`, `foreground`, `
 
 ## Iconography
 
-Lucide (`lucide-vue-next`), 1.5px outline, 16–20px, in `muted-foreground`; active icons sit on a `sidebar-primary` rounded square (ink in Medisense, red-orange in FleetX).
+Lucide (`lucide-vue-next`), 1.5px outline, 16–20px, in `muted-foreground`; active icons sit on a `sidebar-primary` rounded square (ink in Warm, red-orange in Cool).
 
 ## Rules
 

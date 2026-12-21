@@ -54,7 +54,7 @@
   --z-toast: 60;
 }
 
-/* Medisense · light: abu netral, kartu putih, aksi tinta hitam, oranye hanya untuk yang butuh perhatian */
+/* Warm · light (acuan Medisense): abu netral, kartu putih, aksi tinta hitam, oranye hanya untuk yang butuh perhatian */
 :root,
 [data-skin='warm'] {
   --background: #f4f4f4;
@@ -110,7 +110,7 @@
   --shadow-focus: 0 0 0 3px rgba(18, 18, 18, 0.25);
 }
 
-/* Medisense · dark */
+/* Warm · dark */
 .dark,
 [data-skin='warm'].dark {
   --background: #0e0e0e;
@@ -166,7 +166,7 @@
   --shadow-focus: 0 0 0 3px rgba(244, 244, 244, 0.3);
 }
 
-/* FleetX · light: abu dingin, aksi merah-oranye, panel tinta */
+/* Cool · light (acuan FleetX): abu dingin, aksi merah-oranye, panel tinta */
 [data-skin='cool'] {
   --background: #eeeeee;
   --foreground: #141212;
@@ -221,7 +221,7 @@
   --shadow-focus: 0 0 0 3px rgba(208, 57, 31, 0.35);
 }
 
-/* FleetX · dark */
+/* Cool · dark */
 [data-skin='cool'].dark {
   --background: #0f0f0f;
   --foreground: #f4f4f4;
@@ -309,7 +309,7 @@
   --sidebar-border: rgba(255, 255, 255, 0.1);
   --muted-foreground: var(--panel-muted);
 }
-/* Medisense memakai tinta sebagai primary; di nav gelap item aktif dibalik jadi terang supaya tetap terlihat. */
+/* Warm memakai tinta sebagai primary; di nav gelap item aktif dibalik jadi terang supaya tetap terlihat. */
 :root:not([data-skin='cool']) .sidebar-dark {
   --sidebar-primary: var(--panel-foreground);
   --sidebar-primary-foreground: var(--panel);

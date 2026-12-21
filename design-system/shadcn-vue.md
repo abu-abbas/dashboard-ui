@@ -3,7 +3,7 @@
 Paste into `src/assets/index.css` (the file that `components.json` points to). Values are hex so they work with Tailwind v3 and v4.
 
 ```html
-<html data-skin="warm">  <!-- warm = Medisense, cool = FleetX; add class="dark" for dark mode -->
+<html data-skin="warm">  <!-- or "cool"; add class="dark" for dark mode -->
 ```
 
 Tailwind v4: map the variables once.
