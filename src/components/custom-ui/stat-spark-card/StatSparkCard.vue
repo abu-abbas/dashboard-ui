@@ -15,6 +15,8 @@ const props = withDefaults(
     symbol?: string
     prefix?: string
     decimals?: number
+    /** Singkat angka besar: 2500 → 2.5K / 2,5 rb. */
+    compact?: boolean | 'short' | 'long'
     locale?: string
     note?: string
     /** Titik sparkline, minimal 2. */
@@ -30,6 +32,7 @@ const props = withDefaults(
     symbol: undefined,
     prefix: undefined,
     decimals: undefined,
+    compact: false,
     locale: undefined,
     note: undefined,
     points: () => [],
@@ -90,6 +93,7 @@ const end = computed(() => xy(pts.value[pts.value.length - 1]!, pts.value.length
               :symbol="symbol"
               :prefix="prefix"
               :decimals="decimals"
+              :compact="compact"
               :locale="locale"
               unit-style="muted"
               unit-class="text-sm"

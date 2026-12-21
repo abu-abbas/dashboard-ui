@@ -183,6 +183,7 @@ const grid = 'color-mix(in srgb, var(--primary) 9%, transparent)'
                 :symbol="m.symbol"
                 :prefix="m.prefix"
                 :decimals="m.decimals"
+                :compact="m.compact"
                 :signed="m.signed"
                 unit-style="muted"
                 class="text-2xl tracking-[-0.02em]"

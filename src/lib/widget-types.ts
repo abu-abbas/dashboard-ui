@@ -8,6 +8,8 @@ export interface MetricItem {
   prefix?: string
   decimals?: number
   signed?: boolean
+  /** Singkat angka besar: 2500 → 2.5K / 2,5 rb. */
+  compact?: boolean | 'short' | 'long'
   /** Teks status kecil, mis. 'Normal'. */
   status?: string
   /** Warna titik status. */

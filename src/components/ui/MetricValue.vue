@@ -17,6 +17,8 @@ const props = withDefaults(
     decimals?: number
     locale?: string
     signed?: boolean
+    /** Singkat angka besar: 2500 → 2.5K / 2,5 rb. */
+    compact?: boolean | 'short' | 'long'
     /** `inline`: satuan menempel ukuran sama ("22°F"). `muted`: satuan kecil abu di sampingnya ("98 %"). */
     unitStyle?: 'inline' | 'muted'
     class?: string
@@ -29,6 +31,7 @@ const props = withDefaults(
     decimals: undefined,
     locale: undefined,
     signed: false,
+    compact: false,
     unitStyle: 'inline',
     class: undefined,
     unitClass: undefined,

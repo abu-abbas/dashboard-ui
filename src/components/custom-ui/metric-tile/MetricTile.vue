@@ -17,6 +17,8 @@ withDefaults(
     symbol?: string
     prefix?: string
     decimals?: number
+    /** Singkat angka besar: 2500 → 2.5K / 2,5 rb. */
+    compact?: boolean | 'short' | 'long'
     locale?: string
     icon?: Component
     /** Label tombol panah untuk pembaca layar. Default "Open <label>". */
@@ -29,6 +31,7 @@ withDefaults(
     symbol: undefined,
     prefix: undefined,
     decimals: undefined,
+    compact: false,
     locale: undefined,
     icon: undefined,
     actionLabel: undefined,
@@ -68,7 +71,9 @@ defineSlots<{
         <slot name="label">{{ label }}</slot>
       </p>
       <p class="mt-2 text-[1.5rem] font-semibold leading-tight tracking-[-0.02em]">
-        <slot name="value"><MetricValue :value="value" :unit="unit" :symbol="symbol" :prefix="prefix" :decimals="decimals" :locale="locale" /></slot>
+        <slot name="value"
+          ><MetricValue :value="value" :unit="unit" :symbol="symbol" :prefix="prefix" :decimals="decimals" :compact="compact" :locale="locale"
+        /></slot>
       </p>
       <slot />
     </div>

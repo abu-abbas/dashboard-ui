@@ -83,6 +83,7 @@ const path = computed(() => ecgPath(Math.max(1, props.beats), 1000, 50, 44))
                 :symbol="v.symbol"
                 :prefix="v.prefix"
                 :decimals="v.decimals"
+                :compact="v.compact"
                 :signed="v.signed"
                 unit-style="muted"
                 class="text-2xl tracking-[-0.02em]"
