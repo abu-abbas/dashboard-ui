@@ -92,3 +92,40 @@ describe('ConfirmDialogExample', () => {
     expect(w.text()).toContain('Rekap pasien.xlsx dihapus')
   })
 })
+
+describe('confirm() dengan aksi async', () => {
+  it('menampilkan loader, mengunci tombol, lalu menutup setelah selesai', async () => {
+    mount(ConfirmProvider, { attachTo: document.body })
+    let done!: () => void
+    const p = confirm({ title: 'Arsipkan?', confirmText: 'Arsipkan', loadingText: 'Mengarsipkan…', action: () => new Promise<void>((r) => (done = r)) })
+    await nextTick()
+    btn('Arsipkan').click()
+    await nextTick()
+    const loading = btn('Mengarsipkan…')
+    expect(loading.hasAttribute('disabled')).toBe(true)
+    expect(loading.getAttribute('aria-busy')).toBe('true')
+    expect(loading.querySelector('[data-slot="spinner"]')).not.toBeNull()
+    expect(btn('Batal').hasAttribute('disabled')).toBe(true)
+    done()
+    await expect(p).resolves.toBe(true)
+  })
+
+  it('gagal: dialog tetap terbuka dengan pesan, percobaan berikutnya bisa berhasil', async () => {
+    mount(ConfirmProvider, { attachTo: document.body })
+    let n = 0
+    const p = confirm({
+      title: 'Sinkronkan?',
+      confirmText: 'Sinkronkan',
+      action: () => {
+        if (++n === 1) throw new Error('Server tidak menjawab')
+      },
+    })
+    await nextTick()
+    btn('Sinkronkan').click()
+    await flushPromises()
+    expect(document.body.querySelector('[role="alert"]')?.textContent).toBe('Server tidak menjawab')
+    expect(document.body.querySelector('[role="alertdialog"]')).not.toBeNull()
+    btn('Sinkronkan').click()
+    await expect(p).resolves.toBe(true)
+  })
+})

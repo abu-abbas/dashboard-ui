@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { cva } from 'class-variance-authority'
+import { Loader2 } from 'lucide-vue-next'
 import { cn } from '@/lib/utils'
 
 const buttonVariants = cva(
@@ -29,15 +30,23 @@ const buttonVariants = cva(
 
 type Variant = 'default' | 'secondary' | 'outline' | 'ghost' | 'destructive' | 'link'
 type Size = 'default' | 'sm' | 'lg' | 'icon' | 'icon-sm'
-const props = withDefaults(defineProps<{ variant?: Variant; size?: Size; class?: string; type?: 'button' | 'submit' | 'reset' }>(), {
-  variant: 'default',
-  size: 'default',
-  class: undefined,
-  type: 'button',
-})
+const props = withDefaults(
+  defineProps<{
+    variant?: Variant
+    size?: Size
+    class?: string
+    type?: 'button' | 'submit' | 'reset'
+    /** Tampilkan spinner dan kunci tombol selama aksi berjalan. */
+    loading?: boolean
+    disabled?: boolean
+  }>(),
+  { variant: 'default', size: 'default', class: undefined, type: 'button', loading: false, disabled: false },
+)
 const classes = computed(() => cn(buttonVariants({ variant: props.variant, size: props.size }), props.class))
 </script>
 
 <template>
-  <button :type="type" :class="classes"><slot /></button>
+  <button :type="type" :class="classes" :disabled="disabled || loading" :aria-busy="loading || undefined">
+    <Loader2 v-if="loading" class="animate-spin" aria-hidden="true" data-slot="spinner" /><slot />
+  </button>
 </template>

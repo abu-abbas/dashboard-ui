@@ -27,6 +27,36 @@ async function simpan(): Promise<void> {
   const ok = await confirm({ title: 'Simpan perubahan?', confirmText: 'Simpan' })
   status.value = ok ? { text: 'Perubahan tersimpan', variant: 'success' } : { text: 'Tidak disimpan', variant: 'secondary' }
 }
+const wait = (ms: number): Promise<void> => new Promise((r) => setTimeout(r, ms))
+
+// Aksi async: tombol konfirmasi menampilkan loader sampai Promise selesai.
+async function arsipkan(): Promise<void> {
+  const ok = await confirm({
+    title: 'Arsipkan semua file?',
+    description: 'File dipindah ke arsip dan bisa dipulihkan nanti.',
+    confirmText: 'Arsipkan',
+    loadingText: 'Mengarsipkan…',
+    action: () => wait(1500),
+  })
+  status.value = ok ? { text: 'Semua file diarsipkan', variant: 'success' } : { text: 'Tidak diarsipkan', variant: 'secondary' }
+}
+
+// Aksi yang gagal: dialog tetap terbuka dan menampilkan pesan, lalu percobaan kedua berhasil.
+let tries = 0
+async function sinkronkan(): Promise<void> {
+  tries = 0
+  const ok = await confirm({
+    title: 'Sinkronkan ke server?',
+    confirmText: 'Sinkronkan',
+    loadingText: 'Menyinkronkan…',
+    action: async () => {
+      await wait(1000)
+      if (++tries === 1) throw new Error('Server tidak menjawab. Coba lagi.')
+    },
+  })
+  status.value = ok ? { text: 'Tersinkron', variant: 'success' } : { text: 'Sinkronisasi dibatalkan', variant: 'secondary' }
+}
+
 function reset(): void {
   files.value = ['Laporan Oktober.pdf', 'Laporan November.pdf', 'Rekap pasien.xlsx']
   status.value = null
@@ -44,8 +74,10 @@ function reset(): void {
         Semua file sudah dihapus <Button variant="outline" size="sm" @click="reset">Kembalikan contoh</Button>
       </li>
     </ul>
-    <div class="flex items-center gap-3">
+    <div class="flex flex-wrap items-center gap-3">
       <Button @click="simpan">Simpan</Button>
+      <Button variant="outline" @click="arsipkan">Arsipkan</Button>
+      <Button variant="outline" @click="sinkronkan">Sinkronkan</Button>
       <Badge v-if="status" :variant="status.variant" role="status">{{ status.text }}</Badge>
     </div>
   </div>
