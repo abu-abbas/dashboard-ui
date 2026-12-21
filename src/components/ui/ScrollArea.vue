@@ -13,9 +13,11 @@ const props = withDefaults(
       viewportClass?: string
       /** Arah scrollbar yang ditampilkan. */
       orientation?: 'vertical' | 'horizontal' | 'both'
+      /** Sembunyikan scrollbar (konten tetap bisa digulir), mis. di sidebar yang diciutkan. */
+      hideScrollbar?: boolean
     }
   >(),
-  { class: undefined, viewportClass: undefined, orientation: 'vertical', type: 'hover' },
+  { class: undefined, viewportClass: undefined, orientation: 'vertical', type: 'hover', hideScrollbar: false },
 )
 </script>
 
@@ -33,8 +35,8 @@ const props = withDefaults(
     >
       <slot />
     </ScrollAreaViewport>
-    <ScrollBar v-if="orientation !== 'horizontal'" orientation="vertical" />
-    <ScrollBar v-if="orientation !== 'vertical'" orientation="horizontal" />
+    <ScrollBar v-if="!hideScrollbar && orientation !== 'horizontal'" orientation="vertical" />
+    <ScrollBar v-if="!hideScrollbar && orientation !== 'vertical'" orientation="horizontal" />
     <ScrollAreaCorner />
   </ScrollAreaRoot>
 </template>
