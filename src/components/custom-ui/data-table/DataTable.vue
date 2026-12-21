@@ -132,35 +132,36 @@ function toggleAll(on: boolean): void {
 </template>
 
 <style>
-/* Peta variabel Element Plus -> semantic token design system (ikut skin, dark mode, dan shape). */
-.data-table {
+/*
+ * Palet dasar --el-* sudah dipetakan ke token di src/assets/element-plus.css.
+ * Variabel --el-table-* didefinisikan Element Plus langsung di `.el-table`, jadi harus ditimpa di
+ * elemen itu juga (bukan di pembungkus): `.data-table .el-table` lebih spesifik dari `.el-table`.
+ */
+.data-table .el-table {
   --el-table-bg-color: transparent;
   --el-table-tr-bg-color: transparent;
   --el-table-header-bg-color: transparent;
+  --el-table-expanded-cell-bg-color: transparent;
   --el-table-header-text-color: var(--muted-foreground);
   --el-table-text-color: var(--foreground);
   --el-table-border-color: var(--border);
   --el-table-border: 1px solid var(--border);
   --el-table-row-hover-bg-color: color-mix(in oklab, var(--muted) 60%, transparent);
   --el-table-current-row-bg-color: color-mix(in oklab, var(--accent) 50%, transparent);
-  --el-table-expanded-cell-bg-color: transparent;
-  --el-bg-color: var(--card);
-  --el-fill-color-light: var(--muted);
-  --el-color-primary: var(--primary);
-  --el-text-color-primary: var(--foreground);
-  --el-text-color-regular: var(--foreground);
-  --el-text-color-secondary: var(--muted-foreground);
-  --el-text-color-placeholder: var(--muted-foreground);
-  --el-border-color-lighter: var(--border);
+  --el-table-fixed-box-shadow: var(--shadow-sm);
   --el-font-size-base: 14px;
+  font-family: inherit;
+}
+/* Sama: `.el-scrollbar` mendefinisikan variabelnya sendiri di elemennya. */
+.data-table .el-scrollbar {
   --el-scrollbar-bg-color: var(--muted-foreground);
   --el-scrollbar-opacity: 0.35;
   --el-scrollbar-hover-bg-color: var(--muted-foreground);
   --el-scrollbar-hover-opacity: 0.55;
-  font-family: inherit;
 }
-.data-table .el-table {
-  font-family: inherit;
+/* Element Plus menulis putih langsung (tanpa variabel) untuk patch kolom fixed kanan. */
+.data-table .el-table .el-table__fixed-right-patch {
+  background: var(--card);
 }
 .data-table .el-table::before {
   display: none;

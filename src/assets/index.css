@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './element-plus.css';
 @custom-variant dark (&:is(.dark *));
 
 /* ===== Design tokens: generated from the Dashboard UI design system (design-system/) ===== */

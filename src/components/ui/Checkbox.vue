@@ -11,7 +11,7 @@ defineEmits<{ 'update:modelValue': [value: boolean] }>()
     role="checkbox"
     :aria-checked="indeterminate ? 'mixed' : modelValue"
     :aria-label="label"
-    class="inline-flex size-5 shrink-0 items-center justify-center rounded-[6px] bg-card text-primary-foreground inset-ring-2 inset-ring-input transition-colors data-[on=true]:bg-primary data-[on=true]:inset-ring-primary"
+    class="inline-flex size-5 shrink-0 items-center justify-center rounded-[6px] bg-card text-primary-foreground inset-ring-2 inset-ring-input transition-colors dark:inset-ring-muted-foreground/60 data-[on=true]:bg-primary data-[on=true]:inset-ring-primary"
     :data-on="modelValue || indeterminate"
     @click="$emit('update:modelValue', !modelValue)"
   >

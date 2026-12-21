@@ -1,6 +1,6 @@
 # DataTable
 
-Tabel komposabel di atas **Element Plus Table**. Variabel `--el-*` dipetakan ke token design system (`card`, `border`, `muted`, `primary`, …) di `DataTable.vue`, jadi ikut berubah saat skin, dark mode, dan shape diganti.
+Tabel komposabel di atas **Element Plus Table**. Palet dasar `--el-*` dipetakan ke token design system (`card`, `border`, `muted`, `primary`, …) di `src/assets/element-plus.css`, dan variabel `--el-table-*` di `DataTable.vue` (pada `.data-table .el-table`), jadi ikut berubah saat skin, dark mode, dan shape diganti. `DataTable.theme.test.ts` mengecek warna hasil kaskade untuk skin Warm/Cool, terang dan gelap.
 
 Prinsip custom-ui: pemakaian singkat dengan gaya default konsisten. Cukup `items` + `fields`; ubah tampilan lewat props atau slot.
 
