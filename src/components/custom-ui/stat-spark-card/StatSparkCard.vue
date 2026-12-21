@@ -54,10 +54,15 @@ const autoId = useId()
 const gid = computed(() => `spark-${props.id ?? autoId}`)
 const W = 160
 const H = 64
+/** Jarak tepi supaya titik akhir (r 4 + garis) tidak terpotong dan tetap di dalam padding kartu. */
+const PAD = 6
 const pts = computed(() => (props.points.length > 1 ? props.points : [0, 0]))
 const max = computed(() => Math.max(...pts.value))
 const min = computed(() => Math.min(...pts.value))
-const xy = (v: number, i: number): [number, number] => [(i / (pts.value.length - 1)) * W, H - 6 - ((v - min.value) / (max.value - min.value || 1)) * (H - 14)]
+const xy = (v: number, i: number): [number, number] => [
+  PAD + (i / (pts.value.length - 1)) * (W - PAD * 2),
+  H - PAD - ((v - min.value) / (max.value - min.value || 1)) * (H - PAD * 2),
+]
 const line = computed(() => {
   const p = pts.value.map(xy)
   let d = `M ${p[0]![0]} ${p[0]![1]}`
@@ -68,6 +73,7 @@ const line = computed(() => {
   return d
 })
 const end = computed(() => xy(pts.value[pts.value.length - 1]!, pts.value.length - 1))
+const area = computed(() => `${line.value} L ${end.value[0]} ${H} L ${PAD} ${H} Z`)
 </script>
 
 <template>
@@ -80,8 +86,9 @@ const end = computed(() => xy(pts.value[pts.value.length - 1]!, pts.value.length
         <span class="grid size-8 place-items-center rounded-full bg-muted text-muted-foreground"><ArrowUpRight class="size-4" /></span>
       </slot>
     </div>
-    <div class="flex items-end justify-between gap-4 px-6">
-      <div>
+    <!-- flex-wrap: di kartu sempit sparkline turun ke baris sendiri, tidak menimpa angka atau keluar padding. -->
+    <div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-3 px-6">
+      <div class="min-w-0">
         <p class="text-sm text-muted-foreground">
           <slot name="label">{{ label }}</slot>
         </p>
@@ -105,14 +112,14 @@ const end = computed(() => xy(pts.value[pts.value.length - 1]!, pts.value.length
         </p>
       </div>
       <slot name="chart">
-        <svg :viewBox="`0 0 ${W} ${H}`" class="h-16 w-40 shrink-0 overflow-visible" aria-hidden="true">
+        <svg :viewBox="`0 0 ${W} ${H}`" class="ml-auto h-16 w-40 shrink-0" aria-hidden="true" data-slot="sparkline">
           <defs>
             <linearGradient :id="gid" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" :stop-color="color" stop-opacity="0.22" />
               <stop offset="1" :stop-color="color" stop-opacity="0" />
             </linearGradient>
           </defs>
-          <path :d="`${line} L ${W} ${H} L 0 ${H} Z`" :fill="`url(#${gid})`" />
+          <path :d="area" :fill="`url(#${gid})`" />
           <path :d="line" fill="none" :stroke="color" stroke-width="2.5" stroke-linecap="round" vector-effect="non-scaling-stroke" />
           <circle :cx="end[0]" :cy="end[1]" r="4" :fill="color" />
         </svg>
