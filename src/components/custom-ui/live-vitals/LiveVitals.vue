@@ -3,7 +3,8 @@ import { computed, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
 import Badge from '@/components/ui/Badge.vue'
 import Card from '@/components/ui/Card.vue'
 import MetricValue from '@/components/ui/MetricValue.vue'
-import { ecgPath } from '@/lib/ecg'
+import { Heart } from 'lucide-vue-next'
+import { ECG_R_PEAK, ecgPath, ecgY } from '@/lib/ecg'
 import type { MetricItem } from '@/lib/widget-types'
 
 defineOptions({ name: 'LiveVitals' })
@@ -50,10 +51,19 @@ defineSlots<{
   chart?: () => unknown
   item?: (p: { item: MetricItem; index: number }) => unknown
 }>()
+const emit = defineEmits<{
+  /** Tiap kali kursor sweep melewati puncak detak (R-peak). */
+  beat: []
+}>()
+
 const uid = useId()
+const W = 1000
+const BASE = 50
+const AMP = 44
+/** Lebar celah di depan kursor yang menghapus garis lama. */
+const GAP = 48
 const beatCount = computed(() => Math.max(1, Math.round(props.beats)))
-// Dua salinan trace (lebar 2000) supaya geseran 0..1000 menyambung tanpa celah.
-const path = computed(() => ecgPath(beatCount.value * 2, 2000, 50, 44))
+const path = computed(() => ecgPath(beatCount.value, W, BASE, AMP))
 const rate = computed(() => {
   const b = props.bpm ?? (typeof props.value === 'number' ? props.value : Number.parseFloat(String(props.value)))
   return Number.isFinite(b) && b > 0 ? b : 72
@@ -61,16 +71,45 @@ const rate = computed(() => {
 
 const reducedMotion = ref(false)
 const running = computed(() => props.live && !props.paused && !reducedMotion.value)
-const traceRef = ref<SVGGElement>()
+const newClip = ref<SVGRectElement>()
+const oldClip = ref<SVGRectElement>()
+const head = ref<HTMLElement>()
+const heart = ref<HTMLElement>()
 let raf = 0
 let last = 0
-let offset = 0
+let cursor = 0
 
-// Satu detak selebar 1000/beats unit, dan lewat sekali tiap 60/bpm detik.
+function pulse(el: HTMLElement | undefined, frames: Parameters<HTMLElement['animate']>[0], duration: number) {
+  if (el && typeof el.animate === 'function') el.animate(frames, { duration, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' })
+}
+
+// Sweep seperti monitor pasien: kursor menggambar dari kiri ke kanan, celah di depannya menghapus garis lama.
+// Satu detak selebar W/beats unit dan lewat sekali tiap 60/bpm detik.
+function draw() {
+  newClip.value?.setAttribute('width', cursor.toFixed(2))
+  const oldX = Math.min(W, cursor + GAP)
+  oldClip.value?.setAttribute('x', oldX.toFixed(2))
+  oldClip.value?.setAttribute('width', (W - oldX).toFixed(2))
+  if (head.value) {
+    head.value.style.left = `${(cursor / W) * 100}%`
+    head.value.style.top = `${ecgY(cursor, beatCount.value, W, BASE, AMP)}%`
+  }
+}
 function frame(t: number) {
-  if (last) offset = (offset + ((t - last) / 1000) * (1000 / beatCount.value) * (rate.value / 60)) % 1000
+  if (last) {
+    const bw = W / beatCount.value
+    const prev = cursor
+    cursor += ((t - last) / 1000) * bw * (rate.value / 60)
+    // Detak terjadi saat kursor melewati R-peak salah satu kompleks.
+    if (Math.floor((cursor - ECG_R_PEAK * bw) / bw) > Math.floor((prev - ECG_R_PEAK * bw) / bw)) {
+      emit('beat')
+      pulse(heart.value, [{ transform: 'scale(1)' }, { transform: 'scale(1.35)', offset: 0.25 }, { transform: 'scale(1)' }], 420)
+      pulse(head.value, [{ transform: 'scale(2.2)' }, { transform: 'scale(1)' }], 480)
+    }
+    if (cursor >= W) cursor -= W
+  }
   last = t
-  traceRef.value?.setAttribute('transform', `translate(${(-offset).toFixed(2)} 0)`)
+  draw()
   raf = requestAnimationFrame(frame)
 }
 function start() {
@@ -118,34 +157,58 @@ onBeforeUnmount(() => {
       <p class="flex items-baseline gap-3">
         <slot name="value">
           <MetricValue :value="value" class="text-[5rem] font-light leading-none tracking-[-0.04em]" />
-          <span class="text-sm text-muted-foreground">{{ [unit, note].filter(Boolean).join(' · ') }}</span>
+          <span class="flex items-center gap-1.5 text-sm text-muted-foreground">
+            <span v-if="live" ref="heart" class="inline-flex text-brand" data-slot="heart"><Heart class="size-4 fill-current" /></span>
+            {{ [unit, note].filter(Boolean).join(' · ') }}
+          </span>
         </slot>
       </p>
       <slot name="chart">
-        <svg
-          viewBox="0 0 1000 100"
-          preserveAspectRatio="none"
-          class="mt-2 h-24 w-full"
-          role="img"
-          aria-label="Live heart rate trace"
-          :data-state="running ? 'running' : 'paused'"
-        >
-          <defs>
-            <linearGradient :id="`${uid}-fade`" x1="0" x2="1" y1="0" y2="0">
-              <stop offset="0" stop-color="#fff" stop-opacity="0" />
-              <stop offset="0.5" stop-color="#fff" />
-              <stop offset="1" stop-color="#fff" stop-opacity="0" />
-            </linearGradient>
-            <mask :id="`${uid}-mask`" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="100">
-              <rect width="1000" height="100" :fill="`url(#${uid}-fade)`" />
-            </mask>
-          </defs>
-          <g :mask="`url(#${uid}-mask)`">
-            <g ref="traceRef">
-              <path :d="path" fill="none" stroke="var(--chart-1)" stroke-width="2.5" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
-            </g>
-          </g>
-        </svg>
+        <div class="relative mt-2 h-24 w-full">
+          <svg
+            viewBox="0 0 1000 100"
+            preserveAspectRatio="none"
+            class="size-full"
+            role="img"
+            aria-label="Live heart rate trace"
+            :data-state="running ? 'running' : 'paused'"
+          >
+            <defs>
+              <clipPath :id="`${uid}-new`"><rect ref="newClip" x="0" y="0" width="1000" height="100" /></clipPath>
+              <clipPath :id="`${uid}-old`"><rect ref="oldClip" x="1000" y="0" width="0" height="100" /></clipPath>
+            </defs>
+            <!-- Sisa sweep sebelumnya, lebih pudar; sweep baru di atasnya sampai kursor. -->
+            <path
+              :d="path"
+              :clip-path="`url(#${uid}-old)`"
+              data-part="old"
+              fill="none"
+              stroke="var(--chart-1)"
+              stroke-opacity="0.35"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+              vector-effect="non-scaling-stroke"
+            />
+            <path
+              :d="path"
+              :clip-path="`url(#${uid}-new)`"
+              data-part="new"
+              fill="none"
+              stroke="var(--chart-1)"
+              stroke-width="2.5"
+              stroke-linejoin="round"
+              vector-effect="non-scaling-stroke"
+            />
+          </svg>
+          <span
+            v-show="running"
+            ref="head"
+            class="pointer-events-none absolute size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[var(--chart-1)] shadow-[0_0_0_4px_color-mix(in_oklab,var(--chart-1)_22%,transparent),0_0_14px_var(--chart-1)]"
+            style="left: 0; top: 50%"
+            aria-hidden="true"
+            data-slot="sweep-head"
+          />
+        </div>
       </slot>
     </div>
     <div v-if="items.length" class="@container px-6">

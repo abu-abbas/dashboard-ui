@@ -48,22 +48,41 @@ describe('LiveVitals animasi', () => {
   afterEach(() => vi.unstubAllGlobals())
   const runFrame = (t: number) => frames.shift()?.(t)
 
-  it('menggeser trace sesuai bpm dan berhenti saat unmount', () => {
+  const rect = (w: ReturnType<typeof mount>, part: 'new' | 'old') => w.get(`svg[role="img"] clipPath:${part === 'new' ? 'first-of-type' : 'last-of-type'} rect`)
+
+  it('menggambar sweep dari kiri sesuai bpm, dengan celah di depan kursor, dan berhenti saat unmount', () => {
     const wrapper = mount(LiveVitals, { props: { value: 72, beats: 4 } })
     expect(wrapper.get('svg[role="img"]').attributes('data-state')).toBe('running')
     runFrame(1000)
     runFrame(2000)
-    // 1 detik pada 72 bpm = 1,2 detak; satu detak selebar 1000/4 = 250 unit.
-    expect(wrapper.get('svg[role="img"] g g').attributes('transform')).toBe('translate(-300.00 0)')
+    // 1 detik pada 72 bpm = 1,2 detak; satu detak selebar 1000/4 = 250 unit, jadi kursor di 300.
+    expect(rect(wrapper, 'new').attributes('width')).toBe('300.00')
+    expect(rect(wrapper, 'old').attributes('x')).toBe('348.00')
+    expect(rect(wrapper, 'old').attributes('width')).toBe('652.00')
+    expect((wrapper.get('[data-slot="sweep-head"]').element as HTMLElement).style.left).toBe('30%')
     wrapper.unmount()
     expect(cancelAnimationFrame).toHaveBeenCalled()
+  })
+
+  it('mulai lagi dari kiri setelah sampai ujung kanan', () => {
+    const wrapper = mount(LiveVitals, { props: { value: 60, beats: 4 } })
+    runFrame(1000)
+    runFrame(5500) // 4,5 detak pada 60 bpm = 1125 unit, jadi kursor kembali ke 125.
+    expect(rect(wrapper, 'new').attributes('width')).toBe('125.00')
+  })
+
+  it('memancarkan beat tiap kursor melewati puncak detak, sinkron dengan bpm', () => {
+    const wrapper = mount(LiveVitals, { props: { value: 60, beats: 4 } })
+    runFrame(1000)
+    for (let t = 1100; t <= 4000; t += 100) runFrame(t) // 3 detik pada 60 bpm
+    expect(wrapper.emitted('beat')).toHaveLength(3)
   })
 
   it('prop bpm mengatur kecepatan bila value berupa teks', () => {
     const wrapper = mount(LiveVitals, { props: { value: '--', bpm: 60, beats: 4 } })
     runFrame(1000)
     runFrame(1500)
-    expect(wrapper.get('svg[role="img"] g g').attributes('transform')).toBe('translate(-125.00 0)')
+    expect(rect(wrapper, 'new').attributes('width')).toBe('125.00')
   })
 
   it('tidak bergerak saat paused dan jalan lagi saat dilanjutkan', async () => {
